@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="public/images/brand/logo.png" alt="NeuroCookie" width="200">
+<img src="docs/banner-en.webp" alt="NeuroCookie: storefront, admin panel and phone screens" width="100%">
 
-# NeuroCookie
+**🔗 Live demo: [neurocooki.vercel.app](https://neurocooki.vercel.app)**
+
+Designed and built by [Jawaher Alsharif](https://www.linkedin.com/in/jawaher-alsharif-5b34b8358) · [LinkedIn](https://www.linkedin.com/in/jawaher-alsharif-5b34b8358)
+
+Laravel 13 · PHP 8.4 · PostgreSQL · Vercel · Neon · Vite · Tailwind · Vanilla JS · 81 tests
 
 > 🌐 **لقراءة وصف المشروع وتعليمات التشغيل بالعربية [اضغط هنا](README.ar.md)**
 
-Laravel 13 · PHP 8.4 · PostgreSQL · Vercel · Neon · Vite · Tailwind · Vanilla JS · 75 tests
-
 </div>
-
-![Home page](docs/screenshots/home-en.webp)
 
 ## About NeuroCookie
 
@@ -136,6 +136,6 @@ Turning the demo into a real store that takes orders:
 
 ---
 
-Designed and built by [Jawaher Alsharif](https://github.com/JawaherAlsharif) for NeuroCookie · [@neurocooki](https://www.instagram.com/neurocooki)
+Designed and built by [Jawaher Alsharif](https://www.linkedin.com/in/jawaher-alsharif-5b34b8358) for NeuroCookie · [@neurocooki](https://www.instagram.com/neurocooki)
 
 The NeuroCookie name, logo, mascot and photos belong to NeuroCookie. All rights reserved.

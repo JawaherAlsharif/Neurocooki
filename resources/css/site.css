@@ -2861,8 +2861,11 @@ html[dir='ltr'] .hand {
 html[dir='ltr'] footer a:hover {
   transform: translateX(4px) !important;
 }
-html[dir='ltr'] .htext h1 {
-  font-size: 2.7cqw;
+/* English is a little longer, so the title is a touch smaller (phones keep their own size) */
+@media (min-width: 641px) {
+  html[dir='ltr'] .htext h1 {
+    font-size: 2.7cqw;
+  }
 }
 html[dir='ltr'] .slide,
 html[dir='ltr'] .cell,

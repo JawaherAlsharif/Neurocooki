@@ -1,16 +1,16 @@
 <div align="center" dir="rtl">
 
-<img src="public/images/brand/logo.png" alt="نيروكوكي" width="200">
+<img src="docs/banner-ar.webp" alt="نيروكوكي: واجهات المتجر ولوحة التحكم والجوال" width="100%">
 
-# نيروكوكي
+**🔗 جرّب النسخة التجريبية: [neurocooki.vercel.app](https://neurocooki.vercel.app)**
+
+تصميم وبرمجة [جواهر الشريف](https://www.linkedin.com/in/jawaher-alsharif-5b34b8358) · [LinkedIn](https://www.linkedin.com/in/jawaher-alsharif-5b34b8358)
+
+Laravel 13 · PHP 8.4 · PostgreSQL · Vercel · Neon · Vite · Tailwind · Vanilla JS · ٨١ اختبارًا
 
 > 🌐 **To read the project description and setup in English, [click here](README.md)**
 
-Laravel 13 · PHP 8.4 · PostgreSQL · Vercel · Neon · Vite · Tailwind · Vanilla JS · ٧٥ اختبارًا
-
 </div>
-
-![الصفحة الرئيسية](docs/screenshots/home-ar.webp)
 
 <div dir="rtl">
 
@@ -142,7 +142,7 @@ php artisan serve
 
 ---
 
-تصميم وبرمجة [جواهر الشريف](https://github.com/JawaherAlsharif) لنيروكوكي · [@neurocooki](https://www.instagram.com/neurocooki)
+تصميم وبرمجة [جواهر الشريف](https://www.linkedin.com/in/jawaher-alsharif-5b34b8358) لنيروكوكي · [@neurocooki](https://www.instagram.com/neurocooki)
 
 اسم نيروكوكي وشعارها وشخصيتها وصورها ملكٌ لنيروكوكي، وجميع الحقوق محفوظة.
 
