@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>فاتورة {{ $order->code }}</title>
+@vite('resources/css/admin.css')
+<style>@media print { .no-print { display: none } body { background: #fff } }</style>
+</head>
+<body class="bg-cream p-6 font-sans text-choc" onload="window.print()">
+<div class="mx-auto max-w-2xl rounded-2xl bg-white p-8">
+ <div class="flex items-start justify-between">
+  <img src="{{ asset('images/brand/logo.png') }}" alt="نيروكوكي" class="h-14">
+  <div class="text-end text-sm"><p class="font-mono text-xl font-bold" dir="ltr">{{ $order->code }}</p><p class="text-brown">{{ $order->created_at->format('Y/m/d H:i') }}</p></div>
+ </div>
+ <div class="mt-6 grid grid-cols-2 gap-4 rounded-xl bg-cream p-4 text-sm">
+  <div><p class="text-xs text-brown">العميل</p><p class="font-bold">{{ $order->name }}</p><p dir="ltr" class="text-end">{{ $order->phone }}</p></div>
+  <div><p class="text-xs text-brown">التوصيل</p><p class="font-bold">{{ $order->delivery_date->format('Y/m/d') }}</p><p>{{ $order->district }} · {{ $order->address }}</p></div>
+ </div>
+ <table class="table mt-6">
+  <thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th class="text-end">المجموع</th></tr></thead>
+  <tbody>
+  @foreach ($order->items as $item)
+   <tr><td>{{ $item->name }} @if ($item->size)({{ $item->size }})@endif</td><td>{{ $item->quantity }}</td><td>{{ $item->unit_price }}</td><td class="text-end">{{ $item->subtotal() }} ر.س</td></tr>
+  @endforeach
+  </tbody>
+ </table>
+ <p class="mt-4 text-end text-lg font-bold">المجموع: {{ $order->total }} ر.س</p>
+ <p class="text-end text-xs text-brown">+ رسوم التوصيل حسب الحي</p>
+ @if ($order->notes)<p class="mt-4 rounded-lg bg-peach/30 p-3 text-sm">ملاحظات: {{ $order->notes }}</p>@endif
+ <p class="mt-8 text-center text-xs text-brown">شكراً لطلبك من نيروكوكي 🍪 · {{ setting('instagram') ? '@'.setting('instagram') : '' }}</p>
+ <button onclick="window.print()" class="no-print btn-primary mx-auto mt-6 flex">طباعة</button>
+</div>
+</body>
+</html>

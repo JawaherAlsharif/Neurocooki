@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/700.css';
+
+@source '../views/admin/**/*.blade.php';
+@source '../js/admin.js';
+
+@theme {
+    --font-sans: 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Space Grotesk', ui-monospace, monospace;
+    --color-cream: #f6efe7;
+    --color-paper: #fffaf4;
+    --color-sand: #eadccd;
+    --color-brown: #844f3f;
+    --color-deep: #5a2e22;
+    --color-choc: #3b241c;
+    --color-orange: #e7a35a;
+    --color-peach: #ffcea2;
+    --color-plum: #5a3153;
+    --color-mint: #a9ccb4;
+}
+
+/* small set of shared pieces so every page looks the same */
+@layer components {
+    .card {
+        @apply rounded-2xl border border-sand bg-paper p-5 shadow-[0_1px_0_rgba(90,46,34,.06),0_8px_24px_-18px_rgba(90,46,34,.35)];
+    }
+    .card-title {
+        @apply mb-4 flex items-center justify-between gap-3 text-base font-bold text-choc;
+    }
+    .btn,
+    .btn-primary,
+    .btn-accent,
+    .btn-ghost,
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition;
+    }
+    .btn-primary {
+        @apply bg-deep text-paper hover:bg-choc;
+    }
+    .btn-accent {
+        @apply bg-orange text-choc hover:bg-[#f0b470];
+    }
+    .btn-ghost {
+        @apply border border-sand bg-paper text-deep hover:border-brown/40 hover:bg-cream;
+    }
+    .btn-danger {
+        @apply border border-red-200 bg-red-50 text-red-700 hover:bg-red-100;
+    }
+    .label {
+        @apply mb-1 block text-sm font-semibold text-deep;
+    }
+    .input {
+        @apply w-full rounded-xl border border-sand bg-white px-3 py-2 text-sm text-choc outline-none transition placeholder:text-brown/40 focus:border-orange focus:ring-4 focus:ring-orange/20;
+    }
+    .hint {
+        @apply mt-1 block text-xs text-brown/80;
+    }
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold;
+    }
+    .table {
+        @apply w-full text-sm;
+    }
+    .table th {
+        @apply border-b border-sand px-4 py-3 text-start text-xs font-bold tracking-wide text-brown;
+    }
+    .table td {
+        @apply border-b border-sand/60 px-4 py-3 align-middle;
+    }
+    .table tr:last-child td {
+        @apply border-b-0;
+    }
+    .nav-link {
+        @apply flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-sand/80 transition hover:bg-white/5 hover:text-paper;
+    }
+    .nav-link.active {
+        @apply bg-orange text-choc;
+    }
+}
+
+/* button while a form is being sent */
+[aria-busy='true'] {
+    opacity: 0.7;
+    cursor: progress;
+}
+.spin {
+    width: 1em;
+    height: 1em;
+    flex: none;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* on phones, wide tables turn into one card per row (labels come from data-label) */
+@media (max-width: 767px) {
+    .table-cards thead {
+        display: none;
+    }
+    .table-cards,
+    .table-cards tbody,
+    .table-cards tr,
+    .table-cards td {
+        display: block;
+        width: 100%;
+    }
+    .table-cards tr {
+        border-bottom: 1px solid var(--color-sand);
+        padding: 12px 16px;
+    }
+    .table-cards tr:last-child {
+        border-bottom: 0;
+    }
+    .table-cards td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border: 0 !important;
+        padding: 5px 0 !important;
+        text-align: start;
+    }
+    .table-cards td[data-label]::before {
+        content: attr(data-label);
+        flex: none;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--color-brown);
+    }
+    .table-cards td.card-head {
+        padding-bottom: 8px !important;
+    }
+    .table-cards td.card-foot > * {
+        width: 100%;
+    }
+    .table-cards td[colspan] {
+        display: block;
+        text-align: center;
+    }
+}

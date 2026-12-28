@@ -1,0 +1,101 @@
+<?php
+
+namespace App\Services;
+
+use App\Mail\NoticeMail;
+use App\Models\Order;
+use App\Models\SponsorshipRequest;
+use App\Models\User;
+use Illuminate\Support\Facades\Mail;
+
+/**
+ * Emails sent when something happens in the store.
+ * The team hears about new orders and requests, customers about their orders.
+ */
+class StoreNotifier
+{
+    public function orderPlaced(Order $order): void
+    {
+        $order->loadMissing('items', 'user');
+
+        // the customer, in the language they ordered in
+        if ($order->user) {
+            $this->toCustomer($order, __('استلمنا طلبك :code', ['code' => $order->code], $order->locale), [
+                __('شكراً لطلبك من نيروكوكي! وصلنا طلبك وإيصال التحويل.', [], $order->locale),
+                __('المجموع: :total ر.س (بدون التوصيل)', ['total' => $order->total], $order->locale),
+                __('تاريخ التوصيل: :date', ['date' => $order->delivery_date->format('Y/m/d')], $order->locale),
+                __('بنراجع التحويل ونأكد طلبك قريب.', [], $order->locale),
+            ]);
+        }
+
+        // the team
+        $items = $order->items->map(fn ($i) => $i->quantity.'× '.$i->name.($i->size ? ' ('.$i->size.')' : ''))->implode('، ');
+        $this->toTeam('orders', new NoticeMail(
+            "طلب جديد {$order->code} · {$order->total} ر.س",
+            [
+                "العميل: {$order->name} · {$order->phone}",
+                "التوصيل: {$order->delivery_date->format('Y/m/d')} · {$order->district}",
+                "الأصناف: {$items}",
+                'راجعي إيصال التحويل وأكدي الطلب.',
+            ],
+            'فتح الطلب',
+            route('admin.orders.show', $order),
+        ));
+    }
+
+    public function orderStatusChanged(Order $order): void
+    {
+        if (! $order->user) {
+            return;
+        }
+
+        $l = $order->locale;
+        $message = match ($order->status) {
+            'confirmed' => __('تأكدنا من التحويل، وطلبك معتمد ومحجوز ليومك.', [], $l),
+            'baking' => __('طلبك الحين في الفرن 🍪', [], $l),
+            'out_for_delivery' => __('طلبك مع المندوب وفي الطريق لك.', [], $l),
+            'delivered' => __('وصل طلبك، بالعافية! نسعد برأيك.', [], $l),
+            'cancelled' => __('تم إلغاء طلبك. إذا عندك سؤال كلمنا على واتساب.', [], $l),
+            default => null,
+        };
+
+        if ($message) {
+            $this->toCustomer($order, __('تحديث على طلبك :code', ['code' => $order->code], $l), [$message]);
+        }
+    }
+
+    public function sponsorshipRequested(SponsorshipRequest $request): void
+    {
+        $this->toTeam('sponsorships', new NoticeMail(
+            "طلب رعاية جديد · {$request->organization}",
+            [
+                "المسؤول: {$request->contact_name} · {$request->phone}",
+                "التاريخ: {$request->event_date->format('Y/m/d')} · {$request->days} يوم × {$request->per_day} حبة",
+                "الباقة: {$request->package}",
+                $request->notes ? "ملاحظات: {$request->notes}" : '',
+            ],
+            'فتح طلبات الرعاية',
+            route('admin.sponsorships.index'),
+        ));
+    }
+
+    private function toCustomer(Order $order, string $title, array $lines): void
+    {
+        Mail::to($order->user)->locale($order->locale)->send(new NoticeMail(
+            $title,
+            array_filter($lines),
+            __('تتبع طلبك', [], $order->locale),
+            route('account.orders.show', $order),
+        ));
+    }
+
+    // everyone in the team who handles that section
+    private function toTeam(string $section, NoticeMail $mail): void
+    {
+        $mail->lines = array_values(array_filter($mail->lines));
+
+        User::where('is_admin', true)->get()
+            ->filter(fn (User $user) => $user->canManage($section))
+            ->each(fn (User $user) => Mail::to($user)->locale('ar')->send(clone $mail));
+    }
+}
