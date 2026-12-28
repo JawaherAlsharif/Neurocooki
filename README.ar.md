@@ -4,7 +4,7 @@
 
 # نيروكوكي
 
-**[جرّب الموقع](#)** · [🌐 English](README.md)
+> 🌐 **To read the project description and setup in English, [click here](README.md)**
 
 Laravel 13 · PHP 8.3 · SQLite · Vite · Tailwind · Vanilla JS · ٧٢ اختبارًا
 

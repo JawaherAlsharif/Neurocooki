@@ -4,7 +4,7 @@
 
 # NeuroCookie
 
-**[Try the live demo](#)** · [🌐 العربية](README.ar.md)
+> 🌐 **لقراءة وصف المشروع وتعليمات التشغيل بالعربية [اضغط هنا](README.ar.md)**
 
 Laravel 13 · PHP 8.3 · SQLite · Vite · Tailwind · Vanilla JS · 72 tests
 
