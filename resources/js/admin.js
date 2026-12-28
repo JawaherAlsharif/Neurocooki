@@ -1,4 +1,5 @@
 import './busy.js';
+import './shrink.js';
 import {
   Chart,
   LineController,

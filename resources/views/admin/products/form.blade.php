@@ -26,7 +26,7 @@
       <option value="{{ $value }}" @selected(old('category', $product->category) === $value)>{{ $text }}</option>
      @endforeach
     </select></label>
-   @include('admin._field', ['model' => $product, 'name' => 'slug', 'label' => 'رمز قصير بالإنجليزي', 'dir' => 'ltr', 'hint' => 'حروف وأرقام بدون مسافات، مثل: pistachio'])
+   @include('admin._field', ['model' => $product, 'name' => 'slug', 'label' => 'رمز قصير بالإنجليزي', 'dir' => 'ltr', 'hint' => 'اختياري، لو تركتيه فاضي ينسوى من الاسم الإنجليزي'])
   </section>
 
   <section class="card">

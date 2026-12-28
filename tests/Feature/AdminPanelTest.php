@@ -147,6 +147,31 @@ class AdminPanelTest extends TestCase
         $this->assertModelMissing($lotus);
     }
 
+    public function test_a_single_price_product_saves_even_with_empty_size_rows(): void
+    {
+        Storage::fake('public');
+
+        // the form still sends the hidden, empty size rows; the short code is left empty
+        $this->actingAs($this->owner)->post('/admin/products', [
+            'name_ar' => 'ميني كوكيز', 'name_en' => 'Mini Cookies', 'slug' => '', 'category' => 'classic',
+            'pricing' => 'single', 'price' => 2, 'sort' => 10, 'is_active' => 1,
+            'sizes' => [['ar' => '', 'en' => '', 'price' => '']],
+            'image_file' => UploadedFile::fake()->create('mini.png', 50, 'image/png'),
+        ])->assertSessionHasNoErrors()->assertRedirect('/admin/products');
+
+        $mini = Product::firstWhere('name_en', 'Mini Cookies');
+        $this->assertSame('mini_cookies', $mini->slug);
+        $this->assertSame(2, $mini->price);
+        $this->assertNull($mini->sizes);
+    }
+
+    public function test_form_errors_are_written_in_arabic(): void
+    {
+        $this->actingAs($this->owner)->from('/admin/products/create')
+            ->post('/admin/products', ['pricing' => 'single'])
+            ->assertSessionHasErrors(['name_ar' => 'الاسم بالعربي مطلوب.', 'price' => 'السعر مطلوب.']);
+    }
+
     public function test_packages_cannot_overlap(): void
     {
         $this->actingAs($this->owner)->post('/admin/packages', [

@@ -22,7 +22,7 @@ class StoreOrderRequest extends FormRequest
             'notes' => ['nullable', 'string', 'max:500'],
             'items' => ['required', 'json'],
             'save_address' => ['nullable', 'boolean'],
-            'receipt' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,heic,pdf', 'max:5120'],
+            'receipt' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,heic,pdf', 'max:4096'],
         ];
     }
 
@@ -37,7 +37,7 @@ class StoreOrderRequest extends FormRequest
             'address.*' => __('اكتبي العنوان أو رابط الموقع'),
             'notes.*' => __('الملاحظات طويلة شوي'),
             'items.*' => __('في مشكلة بالبوكس، حدّثي الصفحة وجربي مرة ثانية'),
-            'receipt.*' => __('ارفعي إيصال التحويل (صورة أو PDF، أقل من ٥ ميجا)'),
+            'receipt.*' => __('ارفعي إيصال التحويل (صورة أو PDF، أقل من ٤ ميجا)'),
         ];
     }
 

@@ -1,4 +1,5 @@
 import { busy } from './busy.js';
+import { shrinkImage } from './shrink.js';
 
 {
   const __ = (s) => NC.tr[s] ?? s;
@@ -631,9 +632,9 @@ import { busy } from './busy.js';
     fd.append('notes', info.note);
     fd.append('save_address', info.save ? 1 : 0);
     fd.append('items', JSON.stringify(Object.entries(cart).map(([k, v]) => ({ key: k, qty: v }))));
-    fd.append('receipt', file);
     btn.dataset.busy = __('جاري إرسال الطلب…');
     busy(btn);
+    fd.append('receipt', await shrinkImage(file));
     try {
       const r = await fetch(NC.routes.order, {
         method: 'POST',

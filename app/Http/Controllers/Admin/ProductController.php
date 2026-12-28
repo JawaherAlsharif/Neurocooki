@@ -8,6 +8,7 @@ use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -58,6 +59,11 @@ class ProductController extends Controller
     {
         $sized = $request->input('pricing') === 'sizes';
 
+        // an empty short code is made from the English name
+        if (blank($request->input('slug')) && filled($request->input('name_en'))) {
+            $request->merge(['slug' => $this->makeSlug($request->input('name_en'), $product)]);
+        }
+
         $data = $request->validate([
             'name_ar' => ['required', 'string', 'max:60'],
             'name_en' => ['required', 'string', 'max:60'],
@@ -65,19 +71,20 @@ class ProductController extends Controller
             'category' => ['required', Rule::in(Product::CATEGORIES)],
             'tagline_ar' => ['nullable', 'string', 'max:160'],
             'tagline_en' => ['nullable', 'string', 'max:160'],
-            'sizes' => [$sized ? 'required' : 'nullable', 'array', 'min:1', 'max:6'],
-            'sizes.*.code' => ['nullable', 'alpha_dash', 'max:20'],
-            'sizes.*.ar' => ['required_with:sizes', 'string', 'max:30'],
-            'sizes.*.en' => ['nullable', 'string', 'max:30'],
-            'sizes.*.price' => ['required_with:sizes', 'integer', 'min:1'],
-            'price' => [$sized ? 'nullable' : 'required', 'integer', 'min:1'],
+            // the hidden price type is left out, so its empty boxes don't block saving
+            'sizes' => $sized ? ['required', 'array', 'min:1', 'max:6'] : ['exclude'],
+            'sizes.*.code' => $sized ? ['nullable', 'alpha_dash', 'max:20'] : ['exclude'],
+            'sizes.*.ar' => $sized ? ['required', 'string', 'max:30'] : ['exclude'],
+            'sizes.*.en' => $sized ? ['nullable', 'string', 'max:30'] : ['exclude'],
+            'sizes.*.price' => $sized ? ['required', 'integer', 'min:1'] : ['exclude'],
+            'price' => $sized ? ['exclude'] : ['required', 'integer', 'min:1'],
             'sort' => ['required', 'integer', 'min:0'],
             'image_file' => [$product?->image ? 'nullable' : 'required', 'image', 'max:4096'],
         ], [
             'slug.unique' => 'الرمز مستخدم لمنتج ثاني',
             'sizes.required' => 'أضيفي حجم واحد على الأقل',
-            'sizes.*.ar.required_with' => 'اكتبي اسم كل حجم',
-            'sizes.*.price.required_with' => 'اكتبي سعر كل حجم',
+            'sizes.*.ar.required' => 'اكتبي اسم كل حجم',
+            'sizes.*.price.required' => 'اكتبي سعر كل حجم',
             'image_file.required' => 'ارفعي صورة للمنتج',
         ]);
 
@@ -98,6 +105,17 @@ class ProductController extends Controller
         unset($data['image_file']);
 
         return $data;
+    }
+
+    private function makeSlug(string $name, ?Product $product): string
+    {
+        $base = Str::limit(Str::slug($name, '_'), 16, '') ?: 'item';
+        $slug = $base;
+        for ($i = 2; Product::where('slug', $slug)->when($product, fn ($q) => $q->whereKeyNot($product->id))->exists(); $i++) {
+            $slug = $base.'_'.$i;
+        }
+
+        return $slug;
     }
 
     // every size keeps a short code, carts and old orders point to it
