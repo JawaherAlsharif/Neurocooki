@@ -26,7 +26,7 @@ class PolishTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('property="og:image"', false)
-            ->assertSee('images/brand/og.jpg');
+            ->assertSee('images/brand/og-ar.jpg');
     }
 
     public function test_sign_in_and_sign_up_link_back_to_the_store(): void

@@ -13,7 +13,8 @@
 <meta property="og:title" content="{{ $title ?? __('نيروكوكي · متجر المختبر') }}">
 <meta property="og:description" content="{{ __('كوكيز من جدة، بدأت من شغف بالعلم وحب للكوكيز.') }}">
 <meta property="og:url" content="{{ url()->current() }}">
-<meta property="og:image" content="{{ asset('images/brand/og.jpg') }}">
+<meta property="og:image" content="{{ asset('images/brand/og-'.(app()->getLocale() === 'en' ? 'en' : 'ar').'.jpg') }}">
+<meta property="og:image:alt" content="{{ __('نيروكوكي: واجهات المتجر ولوحة التحكم على الجوال') }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_SA' : 'en_US' }}">
