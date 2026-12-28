@@ -81,7 +81,7 @@
  {{-- page --}}
  <div class="min-w-0">
   <header class="sticky top-0 z-30 border-b border-sand bg-cream/90 backdrop-blur">
-   <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-8">
+   <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:flex-nowrap sm:px-8">
     <button type="button" class="rounded-lg border border-sand bg-paper p-2 lg:hidden" data-toggle-nav aria-label="القائمة">@include('admin._icon', ['name' => 'menuBars'])</button>
     @isset($back)
      <a href="{{ $back }}" class="grid size-10 shrink-0 place-items-center rounded-xl border border-sand bg-paper text-deep transition hover:border-brown/40 hover:bg-white" aria-label="رجوع" title="رجوع">@include('admin._icon', ['name' => 'back'])</a>
@@ -90,7 +90,7 @@
      @hasSection('crumb')<p class="text-xs font-semibold text-brown/70">@yield('crumb')</p>@endif
      <h1 class="truncate text-xl font-bold">{{ $title ?? 'لوحة التحكم' }}</h1>
     </div>
-    <div class="flex flex-wrap items-center gap-2">@yield('actions')</div>
+    <div class="flex flex-wrap items-center gap-2 max-sm:basis-full max-sm:empty:hidden">@yield('actions')</div>
    </div>
   </header>
 

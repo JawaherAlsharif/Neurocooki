@@ -64,6 +64,26 @@ class StoreNotifier
         }
     }
 
+    // the receipt has a problem: the reason and a WhatsApp link to sort it out
+    public function orderOnHold(Order $order): void
+    {
+        if (! $order->user) {
+            return;
+        }
+
+        $l = $order->locale;
+        Mail::to($order->user)->locale($l)->send(new NoticeMail(
+            __('طلبك :code يحتاج متابعة', ['code' => $order->code], $l),
+            array_filter([
+                __('راجعنا إيصال التحويل ولقينا مشكلة، فوقفنا طلبك مؤقتاً.', [], $l),
+                __('السبب: :reason', ['reason' => $order->holdText($l)], $l),
+                __('طلبك محفوظ ومحجوز، ما يحتاج تطلب من جديد. تواصل معنا على الواتساب ونكمله لك.', [], $l),
+            ]),
+            __('تواصل معنا على الواتساب', [], $l),
+            wa_link(__('مرحباً، بخصوص طلبي :code', ['code' => $order->code], $l)),
+        ));
+    }
+
     public function sponsorshipRequested(SponsorshipRequest $request): void
     {
         $this->toTeam('sponsorships', new NoticeMail(

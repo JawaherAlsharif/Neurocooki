@@ -49,6 +49,16 @@ class OrderController extends Controller
     {
         $data = $request->validate(['status' => ['required', Rule::in(Order::STATUSES)]]);
 
+        // leaving the hold clears its reason, cancelling keeps it on record
+        if (! in_array($data['status'], ['on_hold', 'cancelled'], true)) {
+            $data += ['hold_reason' => null, 'hold_note' => null, 'held_at' => null];
+        }
+
+        // on hold needs a reason, so it only comes from the "receipt problem" form
+        if ($data['status'] === 'on_hold' && ! $order->isOnHold()) {
+            return back()->withErrors(['status' => 'استخدمي زر «الإيصال فيه مشكلة» واختاري السبب']);
+        }
+
         $order->update($data);
 
         // the customer gets an email when the status really changes
@@ -57,6 +67,25 @@ class OrderController extends Controller
         }
 
         return back()->with('status', 'تم تحديث حالة الطلب');
+    }
+
+    // the receipt has a problem: pause the order and tell the customer why
+    public function hold(Request $request, Order $order, StoreNotifier $notify): RedirectResponse
+    {
+        abort_unless(in_array($order->status, ['pending', 'on_hold'], true), 422);
+
+        $data = $request->validate([
+            'hold_reason' => ['required', Rule::in(Order::HOLD_REASONS)],
+            'hold_note' => [Rule::requiredIf($request->input('hold_reason') === 'other'), 'nullable', 'string', 'max:300'],
+        ], [
+            'hold_reason.required' => 'اختاري سبب المشكلة',
+            'hold_note.required' => 'اكتبي السبب',
+        ]);
+
+        $order->update($data + ['status' => 'on_hold', 'held_at' => now()]);
+        $notify->orderOnHold($order);
+
+        return back()->with('status', 'تم إيقاف الطلب وإرسال السبب للعميل');
     }
 
     public function print(Order $order): View

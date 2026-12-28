@@ -9,7 +9,10 @@ use Illuminate\Support\Str;
 
 class Order extends Model
 {
-    public const STATUSES = ['pending', 'confirmed', 'baking', 'out_for_delivery', 'delivered', 'cancelled'];
+    public const STATUSES = ['pending', 'on_hold', 'confirmed', 'baking', 'out_for_delivery', 'delivered', 'cancelled'];
+
+    // why a receipt was put on hold
+    public const HOLD_REASONS = ['unclear', 'short', 'missing', 'other'];
 
     // the order a customer sees in the tracking timeline
     public const STEPS = ['pending', 'confirmed', 'baking', 'out_for_delivery', 'delivered'];
@@ -17,11 +20,12 @@ class Order extends Model
     protected $fillable = [
         'code', 'name', 'phone', 'district', 'address', 'notes', 'delivery_date',
         'payment_method', 'receipt_path', 'total', 'status', 'locale',
+        'hold_reason', 'hold_note', 'held_at',
     ];
 
     protected function casts(): array
     {
-        return ['delivery_date' => 'date'];
+        return ['delivery_date' => 'date', 'held_at' => 'datetime'];
     }
 
     protected static function booted(): void
@@ -54,6 +58,7 @@ class Order extends Model
     {
         return match ($status) {
             'pending' => __('استلمنا الطلب'),
+            'on_hold' => __('موقوف: مشكلة في الإيصال'),
             'confirmed' => __('تأكد التحويل'),
             'baking' => __('في الفرن'),
             'out_for_delivery' => __('مع المندوب'),
@@ -68,8 +73,36 @@ class Order extends Model
         return $this->status === 'cancelled';
     }
 
+    public function isOnHold(): bool
+    {
+        return $this->status === 'on_hold';
+    }
+
+    public static function holdReasonLabel(?string $reason, ?string $locale = null): string
+    {
+        return match ($reason) {
+            'unclear' => __('الإيصال غير واضح أو الصورة غلط', [], $locale),
+            'short' => __('المبلغ المحوّل أقل من المجموع', [], $locale),
+            'missing' => __('ما وصلنا التحويل للحين', [], $locale),
+            default => __('سبب آخر', [], $locale),
+        };
+    }
+
+    // the reason as the customer reads it, with the team's note if there is one
+    public function holdText(?string $locale = null): string
+    {
+        $text = $this->hold_reason === 'other' ? '' : static::holdReasonLabel($this->hold_reason, $locale);
+
+        return trim($text.($text && $this->hold_note ? ' · ' : '').$this->hold_note);
+    }
+
     public function stepIndex(): int
     {
+        // a held order is still waiting at the first step
+        if ($this->isOnHold()) {
+            return 0;
+        }
+
         return (int) array_search($this->status, self::STEPS, true);
     }
 

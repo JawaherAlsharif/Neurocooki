@@ -1127,8 +1127,10 @@ body {
 }
 .slide .nm {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
+  gap: 2px 8px;
   margin-top: 12px;
 }
 .slide .nm b {
@@ -3256,6 +3258,30 @@ html[dir='ltr'] .acBack::before {
 .acTrack small {
   display: block;
   color: var(--brown);
+}
+.acBadge.is-on_hold {
+  background: #fde8e6;
+  color: #9c3a38;
+}
+.acHold {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 2px solid #e8b4b0;
+  border-radius: 16px;
+  background: #fdf0ee;
+  color: #7c2f2d;
+}
+.acHold b {
+  font-size: 17px;
+}
+.acHold p {
+  margin: 6px 0 0;
+  line-height: 1.7;
+}
+.acHold .btn {
+  display: inline-block;
+  margin-top: 12px;
+  text-decoration: none;
 }
 .acCancel {
   color: var(--red);

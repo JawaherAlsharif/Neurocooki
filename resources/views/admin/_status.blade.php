@@ -1,6 +1,7 @@
 @php
  $labels = [
   'pending' => ['بانتظار التأكيد', 'bg-amber-100 text-amber-900'],
+  'on_hold' => ['موقوف: الإيصال', 'bg-red-100 text-red-800'],
   'confirmed' => ['مؤكد', 'bg-sky-100 text-sky-900'],
   'baking' => ['في الفرن', 'bg-orange/30 text-deep'],
   'out_for_delivery' => ['مع المندوب', 'bg-violet-100 text-violet-900'],

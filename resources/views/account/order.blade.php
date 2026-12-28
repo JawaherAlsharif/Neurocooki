@@ -12,6 +12,14 @@
  @if ($order->isCancelled())
   <p class="acCancel">{{ __('هذا الطلب ملغي. إذا عندك سؤال كلمنا على واتساب.') }}</p>
  @else
+  @if ($order->isOnHold())
+   <div class="acHold" role="status">
+    <b>{{ __('طلبك موقوف مؤقتاً') }}</b>
+    <p>{{ __('راجعنا إيصال التحويل ولقينا مشكلة: :reason', ['reason' => $order->holdText()]) }}</p>
+    <p>{{ __('طلبك محفوظ، ما يحتاج تطلب من جديد. تواصل معنا ونكمله لك.') }}</p>
+    <a class="btn" href="{{ wa_link(__('مرحباً، بخصوص طلبي :code', ['code' => $order->code])) }}" target="_blank" rel="noopener">{{ __('تواصل معنا على الواتساب') }}</a>
+   </div>
+  @endif
   <ol class="acTrack">
    @foreach (\App\Models\Order::STEPS as $i => $step)
     <li @class(['done' => $i < $order->stepIndex(), 'now' => $i === $order->stepIndex()])>

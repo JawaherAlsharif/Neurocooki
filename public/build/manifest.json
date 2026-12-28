@@ -176,7 +176,7 @@
     "src": "node_modules/@fontsource/space-grotesk/files/space-grotesk-vietnamese-700-normal.woff2"
   },
   "resources/css/admin.css": {
-    "file": "assets/admin-DwZxT7Dm.css",
+    "file": "assets/admin-BeLNxkLu.css",
     "name": "admin",
     "names": [
       "admin.css"
@@ -215,7 +215,7 @@
     ]
   },
   "resources/css/site.css": {
-    "file": "assets/site-DTljaw7M.css",
+    "file": "assets/site-CEzsFo4i.css",
     "name": "site",
     "names": [
       "site.css"
@@ -277,7 +277,7 @@
     ]
   },
   "resources/js/admin.js": {
-    "file": "assets/admin-COpU1_D9.js",
+    "file": "assets/admin-CP3QUlxK.js",
     "name": "admin",
     "src": "resources/js/admin.js",
     "isEntry": true,

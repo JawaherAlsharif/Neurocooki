@@ -149,3 +149,11 @@ if (sizeRows) {
       btn.closest('[data-size-row]').remove();
   });
 }
+
+// small boxes inside a page (e.g. "receipt problem"): data-open="id" opens, data-close closes
+document.addEventListener('click', (e) => {
+  const opener = e.target.closest('[data-open]');
+  if (opener) document.getElementById(opener.dataset.open)?.showModal();
+  if (e.target.closest('[data-close]')) e.target.closest('dialog')?.close();
+});
+document.querySelectorAll('dialog[data-auto-open]').forEach((d) => d.showModal());

@@ -70,6 +70,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
         Route::get('/orders', [Admin\OrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{order}', [Admin\OrderController::class, 'show'])->name('orders.show');
         Route::patch('/orders/{order}', [Admin\OrderController::class, 'update'])->name('orders.update');
+        Route::post('/orders/{order}/hold', [Admin\OrderController::class, 'hold'])->name('orders.hold');
         Route::get('/orders/{order}/print', [Admin\OrderController::class, 'print'])->name('orders.print');
         Route::get('/orders/{order}/receipt', [Admin\OrderController::class, 'receipt'])->name('orders.receipt');
     });

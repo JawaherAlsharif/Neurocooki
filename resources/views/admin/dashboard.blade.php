@@ -9,7 +9,7 @@
 @section('content')
 @php
  $statusMeta = [
-  'pending' => ['بانتظار التأكيد', '#E7A35A'], 'confirmed' => ['مؤكد', '#5B8DB8'], 'baking' => ['في الفرن', '#C9733A'],
+  'pending' => ['بانتظار التأكيد', '#E7A35A'], 'on_hold' => ['موقوف: الإيصال', '#B94A48'], 'confirmed' => ['مؤكد', '#5B8DB8'], 'baking' => ['في الفرن', '#C9733A'],
   'out_for_delivery' => ['مع المندوب', '#7A4F86'], 'delivered' => ['تم التوصيل', '#6FA382'], 'cancelled' => ['ملغي', '#B8ADA6'],
  ];
 @endphp

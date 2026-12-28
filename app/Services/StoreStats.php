@@ -107,7 +107,7 @@ class StoreStats
     {
         $from = CarbonImmutable::today();
 
-        return Order::whereIn('status', ['pending', 'confirmed', 'baking'])
+        return Order::whereIn('status', ['pending', 'on_hold', 'confirmed', 'baking'])
             ->whereBetween('delivery_date', [$from, $from->addDays($days - 1)])
             ->withSum('items', 'quantity')
             ->orderBy('delivery_date')
