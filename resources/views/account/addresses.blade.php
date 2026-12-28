@@ -22,7 +22,7 @@
      <button class="btn" type="submit">{{ __('احفظ') }}</button>
     </div>
    </form>
-   <form method="POST" action="{{ route('account.addresses.destroy', $address) }}" onsubmit="return confirm('{{ __('تحذف هذا العنوان؟') }}')">
+   <form method="POST" action="{{ route('account.addresses.destroy', $address) }}" data-confirm="{{ __('تحذف هذا العنوان؟') }}">
     @csrf @method('DELETE')<button class="acLink acDanger" type="submit">{{ __('حذف العنوان') }}</button>
    </form>
   </details>

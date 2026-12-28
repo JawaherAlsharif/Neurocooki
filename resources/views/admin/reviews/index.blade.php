@@ -13,7 +13,7 @@
    @if ($review->source_ar)<p class="mt-1 text-xs text-brown">— {{ $review->source_ar }}</p>@endif
    <div class="mt-3 flex gap-3 text-sm">
     <a href="{{ route('admin.reviews.edit', $review) }}" class="font-semibold underline">تعديل</a>
-    <form method="POST" action="{{ route('admin.reviews.destroy', $review) }}" onsubmit="return confirm('تأكيد الحذف؟')">@csrf @method('DELETE')<button class="text-red-700 underline">حذف</button></form>
+    <form method="POST" action="{{ route('admin.reviews.destroy', $review) }}" data-confirm="تحذفين هذي التجربة من اللوح؟">@csrf @method('DELETE')<button class="text-red-700 underline">حذف</button></form>
    </div>
   </div>
  @endforeach

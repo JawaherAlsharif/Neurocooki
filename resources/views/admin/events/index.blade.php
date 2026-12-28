@@ -16,7 +16,7 @@
     <div class="text-xs text-brown">{{ $event->image ? 'فيها صورة' : 'بدون صورة' }}{{ $event->place_ar ? '' : ' · التفاصيل ناقصة' }}</div>
     <div class="mt-2 flex gap-3 text-sm">
      <a href="{{ route('admin.events.edit', $event) }}" class="font-semibold underline">تعديل</a>
-     <form method="POST" action="{{ route('admin.events.destroy', $event) }}" onsubmit="return confirm('تحذفين {{ $event->name_ar }}؟')">@csrf @method('DELETE')<button class="text-red-700 underline">حذف</button></form>
+     <form method="POST" action="{{ route('admin.events.destroy', $event) }}" data-confirm="تحذفين {{ $event->name_ar }}؟">@csrf @method('DELETE')<button class="text-red-700 underline">حذف</button></form>
     </div>
    </div>
   </div>

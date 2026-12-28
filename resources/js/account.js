@@ -1,4 +1,5 @@
 import './busy.js';
+import './confirm.js';
 
 // "order again": put the old order back in the cart, then open checkout
 document.addEventListener('click', async (e) => {

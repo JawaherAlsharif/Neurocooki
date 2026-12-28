@@ -3,6 +3,10 @@
     "file": "assets/busy-DhXMd3em.js",
     "name": "busy"
   },
+  "_confirm-k9woSs_P.js": {
+    "file": "assets/confirm-k9woSs_P.js",
+    "name": "confirm"
+  },
   "_shrink-Bqnrc2WQ.js": {
     "file": "assets/shrink-Bqnrc2WQ.js",
     "name": "shrink"
@@ -263,22 +267,24 @@
     ]
   },
   "resources/js/account.js": {
-    "file": "assets/account-BZMGyICR.js",
+    "file": "assets/account-DUUffF61.js",
     "name": "account",
     "src": "resources/js/account.js",
     "isEntry": true,
     "imports": [
-      "_busy-DhXMd3em.js"
+      "_busy-DhXMd3em.js",
+      "_confirm-k9woSs_P.js"
     ]
   },
   "resources/js/admin.js": {
-    "file": "assets/admin-CY1Yys9R.js",
+    "file": "assets/admin-COpU1_D9.js",
     "name": "admin",
     "src": "resources/js/admin.js",
     "isEntry": true,
     "imports": [
       "_busy-DhXMd3em.js",
-      "_shrink-Bqnrc2WQ.js"
+      "_shrink-Bqnrc2WQ.js",
+      "_confirm-k9woSs_P.js"
     ]
   },
   "resources/js/site.js": {

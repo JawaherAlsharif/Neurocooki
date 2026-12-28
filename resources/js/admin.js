@@ -1,5 +1,6 @@
 import './busy.js';
 import './shrink.js';
+import './confirm.js';
 import {
   Chart,
   LineController,
@@ -109,12 +110,6 @@ if (period) {
   period.addEventListener('change', () => (period.value === 'custom' ? sync() : period.form.submit()));
   sync();
 }
-
-// confirm before deleting
-document.addEventListener('submit', (e) => {
-  const msg = e.target.dataset.confirm;
-  if (msg && !confirm(msg)) e.preventDefault();
-});
 
 // live preview for image inputs
 document.querySelectorAll('input[type=file][data-preview]').forEach((input) =>

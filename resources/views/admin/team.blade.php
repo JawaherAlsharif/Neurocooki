@@ -28,7 +28,7 @@
       </div>
       <div class="mt-3 flex gap-2"><button class="btn-primary">حفظ الصلاحيات</button><button form="rm-{{ $member->id }}" class="btn-danger">إزالة من الفريق</button></div>
      </form>
-     <form id="rm-{{ $member->id }}" method="POST" action="{{ route('admin.team.destroy', $member) }}" data-confirm="تشيلين {{ $member->name }} من الفريق؟ حسابه يبقى كعميل عادي.">@csrf @method('DELETE')</form>
+     <form id="rm-{{ $member->id }}" method="POST" action="{{ route('admin.team.destroy', $member) }}" data-confirm="تشيلين {{ $member->name }} من الفريق؟ حسابه يبقى كعميل عادي." data-confirm-ok="نعم، إزالة">@csrf @method('DELETE')</form>
     @endunless
    </section>
   @endforeach
