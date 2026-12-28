@@ -26,7 +26,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/forgot-password', [Auth\PasswordResetController::class, 'email'])->middleware('throttle:3,1')->name('password.email');
     Route::get('/reset-password/{token}', [Auth\PasswordResetController::class, 'edit'])->name('password.reset');
     Route::post('/reset-password', [Auth\PasswordResetController::class, 'update'])->middleware('throttle:5,1')->name('password.update');
-    });
+});
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [Auth\LoginController::class, 'destroy'])->name('logout');
@@ -40,7 +40,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/checkout', fn () => redirect()->to(route('home').'#/checkout'))->name('checkout');
     Route::post('/orders', [OrderController::class, 'store'])->middleware('throttle:10,1')->name('orders.store');
 
-    Route::prefix('account')->name('account.')->middleware('customer')->group(function () {        Route::get('/', fn () => redirect()->route('account.orders'));
+    Route::prefix('account')->name('account.')->middleware('customer')->group(function () {
+        Route::get('/', fn () => redirect()->route('account.orders'));
         Route::get('/orders', [Account\OrderController::class, 'index'])->name('orders');
         Route::get('/orders/{order}', [Account\OrderController::class, 'show'])->name('orders.show');
         Route::get('/orders/{order}/reorder', [Account\OrderController::class, 'reorder'])->name('orders.reorder');

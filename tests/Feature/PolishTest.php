@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -33,5 +34,14 @@ class PolishTest extends TestCase
         foreach (['/login', '/register', '/forgot-password'] as $page) {
             $this->get($page)->assertOk()->assertSee('رجوع للمتجر')->assertSee('data-busy', false);
         }
+    }
+
+    public function test_the_team_is_sent_to_the_panel_not_the_customer_area(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $owner = User::firstWhere('role', 'owner');
+
+        $this->actingAs($owner)->get('/account/orders')->assertRedirect($owner->adminHome());
+        $this->actingAs($owner)->get('/')->assertSee('href="'.route('admin.home').'"', false);
     }
 }
