@@ -15,6 +15,9 @@ return [
 
     'default' => env('FILESYSTEM_DISK', 'local'),
 
+    // keep uploads in the database instead of storage/ (set on Vercel)
+    'in_database' => (bool) env('FILES_IN_DATABASE', false),
+
     /*
     |--------------------------------------------------------------------------
     | Filesystem Disks
@@ -43,6 +46,16 @@ return [
             'root' => storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
+        // uploads kept in the database, for hosts with no lasting disk (Vercel)
+        'db-local' => ['driver' => 'database', 'name' => 'local', 'throw' => false, 'report' => false],
+        'db-public' => [
+            'driver' => 'database',
+            'name' => 'public',
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'throw' => false,
             'report' => false,
         ],

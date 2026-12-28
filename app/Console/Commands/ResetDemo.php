@@ -20,11 +20,14 @@ class ResetDemo extends Command
         }
 
         // uploaded files from visitors go too
-        foreach (['receipts'] as $dir) {
-            Storage::disk('local')->deleteDirectory($dir);
-        }
-        foreach (['menu', 'events', 'reviews'] as $dir) {
-            Storage::disk('public')->deleteDirectory($dir);
+        // (when they live in the database, migrate:fresh already removes them)
+        if (! config('filesystems.in_database')) {
+            foreach (['receipts'] as $dir) {
+                Storage::disk('local')->deleteDirectory($dir);
+            }
+            foreach (['menu', 'events', 'reviews'] as $dir) {
+                Storage::disk('public')->deleteDirectory($dir);
+            }
         }
 
         $this->call('migrate:fresh', ['--seed' => true, '--force' => true]);

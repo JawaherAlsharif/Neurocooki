@@ -6,7 +6,7 @@
 
 > 🌐 **لقراءة وصف المشروع وتعليمات التشغيل بالعربية [اضغط هنا](README.ar.md)**
 
-Laravel 13 · PHP 8.3 · SQLite · Vite · Tailwind · Vanilla JS · 72 tests
+Laravel 13 · PHP 8.4 · PostgreSQL · Vercel · Neon · Vite · Tailwind · Vanilla JS · 75 tests
 
 </div>
 
@@ -82,8 +82,9 @@ A tour of the NeuroCookie lab that opens with an animated scene, followed by:
 
 | Area | Tools |
 |---|---|
-| Server | PHP 8.3 · Laravel 13 (Blade, Eloquent, Mail, Gates, Scheduler) |
-| Database | SQLite (MySQL works through the settings) |
+| Server | PHP 8.4 · Laravel 13 (Blade, Eloquent, Mail, Gates, Scheduler) |
+| Database | PostgreSQL on Neon for the live site, SQLite for running locally |
+| Hosting | Vercel (Docker container with FrankenPHP), Neon (serverless PostgreSQL) |
 | Store front end | HTML · CSS · plain JavaScript · SVG with the Web Animations API |
 | Admin panel | Tailwind CSS 4 · Chart.js |
 | Build | Vite |
@@ -115,6 +116,14 @@ Open http://localhost:8000 and sign in with a demo account:
 | Customer | `customer@neurocooki.test` | `password` |
 
 Run the tests with `php artisan test`.
+
+## Deployment
+
+The live demo runs on **Vercel** with a **Neon** PostgreSQL database:
+- `Dockerfile` and `Caddyfile` build the container Vercel runs.
+- `vercel.json` routes every request to it and resets the demo data every night.
+- `.env.vercel.example` lists the settings for the Vercel project.
+- Vercel keeps no files between requests, so sessions, cache and uploaded files (receipts, menu photos) are stored in the database.
 
 ## Next steps
 

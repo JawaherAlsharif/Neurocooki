@@ -6,7 +6,7 @@
 
 > 🌐 **To read the project description and setup in English, [click here](README.md)**
 
-Laravel 13 · PHP 8.3 · SQLite · Vite · Tailwind · Vanilla JS · ٧٢ اختبارًا
+Laravel 13 · PHP 8.4 · PostgreSQL · Vercel · Neon · Vite · Tailwind · Vanilla JS · ٧٥ اختبارًا
 
 </div>
 
@@ -84,8 +84,9 @@ Laravel 13 · PHP 8.3 · SQLite · Vite · Tailwind · Vanilla JS · ٧٢ اخت
 
 | المجال | التقنية |
 |---|---|
-| الخادم | PHP 8.3 · Laravel 13 (Blade, Eloquent, Mail, Gates, Scheduler) |
-| قاعدة البيانات | SQLite، ويمكن تغييرها إلى MySQL من الإعدادات |
+| الخادم | PHP 8.4 · Laravel 13 (Blade, Eloquent, Mail, Gates, Scheduler) |
+| قاعدة البيانات | PostgreSQL على Neon للموقع المنشور، وSQLite للتشغيل على الجهاز |
+| الاستضافة | Vercel (حاوية Docker مع FrankenPHP)، وNeon (قاعدة PostgreSQL سحابية) |
 | واجهة المتجر | HTML · CSS · JavaScript دون أطر عمل · SVG مع Web Animations API |
 | لوحة التحكم | Tailwind CSS 4 · Chart.js |
 | البناء | Vite |
@@ -121,6 +122,14 @@ php artisan serve
 | عميل | `customer@neurocooki.test` | `password` |
 
 ولتشغيل الاختبارات: `php artisan test`
+
+## النشر
+
+تعمل النسخة المنشورة على **Vercel** مع قاعدة بيانات PostgreSQL على **Neon**:
+- يبني الملفان `Dockerfile` و`Caddyfile` الحاوية التي يشغّلها Vercel.
+- يوجّه `vercel.json` الطلبات إليها، ويعيد البيانات التجريبية إلى حالتها الأولى كل ليلة.
+- يحتوي `.env.vercel.example` على إعدادات مشروع Vercel.
+- لا يحتفظ Vercel بالملفات بين الطلبات، لذلك تُحفظ الجلسات والذاكرة المؤقتة والملفات المرفوعة (الإيصالات وصور المنيو) في قاعدة البيانات.
 
 ## الخطوات القادمة
 

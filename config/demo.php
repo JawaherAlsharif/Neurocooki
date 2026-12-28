@@ -16,4 +16,7 @@ return [
         'email' => env('DEMO_CUSTOMER_EMAIL', 'customer@neurocooki.test'),
         'password' => env('DEMO_CUSTOMER_PASSWORD', 'password'),
     ],
+
+    // secret for /ops/reset (set CRON_SECRET on Vercel; empty turns the route off)
+    'ops_secret' => env('CRON_SECRET', ''),
 ];

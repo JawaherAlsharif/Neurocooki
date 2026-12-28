@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Extra;
 use App\Models\Order;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
@@ -35,7 +36,8 @@ class OrderTest extends TestCase
             'items' => json_encode([
                 ['key' => 'cl~r', 'qty' => 2],
                 ['key' => 'nt', 'qty' => 1],
-                ['key' => 'x1', 'qty' => 1],
+                // ids are not always 1 (Postgres keeps counting between tests)
+                ['key' => 'x'.Extra::orderBy('id')->value('id'), 'qty' => 1],
             ]),
             'receipt' => UploadedFile::fake()->create('receipt.pdf', 120, 'application/pdf'),
         ], $override);
