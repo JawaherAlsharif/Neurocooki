@@ -138,4 +138,4 @@ Turning the demo into a real store that takes orders:
 
 Designed and built by [Jawaher Alsharif](https://www.linkedin.com/in/jawaher-alsharif-5b34b8358) for NeuroCookie · [@neurocooki](https://www.instagram.com/neurocooki)
 
-The NeuroCookie name, logo, mascot and photos belong to NeuroCookie. All rights reserved.
+The code is © 2026 Jawaher Alsharif, all rights reserved: you're welcome to read it, but please ask before using any of it ([LICENSE](LICENSE)). The NeuroCookie name, logo, mascot and photos belong to NeuroCookie.
