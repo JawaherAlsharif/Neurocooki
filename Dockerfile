@@ -21,4 +21,5 @@ RUN setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp \
     && chown -R www-data:www-data /config/caddy /data/caddy
 ENV PORT=80
 USER www-data
-CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
+# new migrations run by themselves on each deploy
+CMD ["sh", "/app/start.sh"]

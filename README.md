@@ -120,7 +120,7 @@ Run the tests with `php artisan test`.
 ## Deployment
 
 The live demo runs on **Vercel** with a **Neon** PostgreSQL database:
-- `Dockerfile` and `Caddyfile` build the container Vercel runs.
+- `Dockerfile` and `Caddyfile` build the container Vercel runs; `start.sh` applies new migrations each time it starts.
 - `vercel.json` routes every request to it and resets the demo data every night.
 - `.env.vercel.example` lists the settings for the Vercel project.
 - Vercel keeps no files between requests, so sessions, cache and uploaded files (receipts, menu photos) are stored in the database.
