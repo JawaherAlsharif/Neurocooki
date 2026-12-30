@@ -228,13 +228,10 @@ import { shrinkImage } from './shrink.js';
         $('#exW').focus();
         return;
       }
+      // each chosen add-on goes in once per cake, the message names the cake
+      picked.forEach((id) => add(id, q, true));
+      if (wants) notes[wants.id] = words.trim();
       add(cur.sizes ? cur.id + '~' + sz : cur.id, q);
-      // each chosen add-on goes in once per cake
-      picked.forEach((id) => add(id, q));
-      if (wants) {
-        notes[wants.id] = words.trim();
-        bag();
-      }
       closeScope();
     }
   };
@@ -414,10 +411,10 @@ import { shrinkImage } from './shrink.js';
     drawSlides();
     lines();
   };
-  const add = (id, n) => {
+  const add = (id, n, quiet) => {
     cart[id] = (cart[id] || 0) + n;
     bag();
-    toast(byId(id).n + (' ' + __('انحطت في البوكس')));
+    if (!quiet) toast(byId(id).n + (' ' + __('انحطت في البوكس')));
   };
   const lines = () => {
     const ks = Object.keys(cart);
