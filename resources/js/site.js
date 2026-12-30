@@ -60,12 +60,23 @@ import { shrinkImage } from './shrink.js';
       return {};
     }
   })();
+  // words to write for add-ons like sugar lettering, by cart key
+  const notes = (() => {
+    try {
+      return JSON.parse(localStorage.getItem('nc_notes')) || {};
+    } catch (e) {
+      return {};
+    }
+  })();
+  const TXT_MAX = 25;
   let filt = null;
   // drop items that are no longer on the menu
   for (const k in cart) if (!byId(k)) delete cart[k];
   const save = () => {
     try {
       localStorage.setItem('nc_cart', JSON.stringify(cart));
+      for (const k in notes) if (!cart[k]) delete notes[k];
+      localStorage.setItem('nc_notes', JSON.stringify(notes));
     } catch (e) {}
   };
   const chips = [
@@ -101,7 +112,7 @@ import { shrinkImage } from './shrink.js';
     $('#slides').innerHTML = P.filter((x) => !filt || x.c === filt)
       .map(
         (x) =>
-          `<button class="slide" type="button" data-s="${x.id}" aria-label="${x.n}${__('، افتحها تحت المجهر')}">${inBox(x.id) ? `<span class="inBox">${__('في البوكس')} ×${ar(inBox(x.id))}</span>` : ''}<span class="glassS"><span class="lbl" style="background:${KEY[x.c][2]}">${code(x)}<i>NEURO</i></span><span class="cov">${ck(x)}</span></span><span class="nm"><b>${x.n}</b><span>${priceTxt(x)}</span></span><span class="ln">${x.l}</span><span class="look"><svg><use href="#eye"/></svg>${__('تحت المجهر')}</span></button>`,
+          `<button class="slide" type="button" data-s="${x.id}" aria-label="${x.n}${__('، افتحها تحت المجهر')}">${inBox(x.id) ? `<span class="inBox">${__('في البوكس')} ×${ar(inBox(x.id))}</span>` : ''}<span class="glassS"><span class="lbl" style="background:${KEY[x.c][2]}">${code(x)}<i>NEURO</i></span><span class="cov">${ck(x)}</span></span><span class="nm"><b>${x.n}</b><span>${priceTxt(x)}</span></span><span class="ln">${x.l}</span></button>`,
       )
       .join('');
   };
@@ -109,27 +120,20 @@ import { shrinkImage } from './shrink.js';
     const b = e.target.closest('[data-s]');
     if (b) openScope(b.dataset.s);
   };
-  const drawEx = () => {
-    $('#ex').innerHTML = X.map(
-      (x) =>
-        `<button type="button" class="${cart[x.id] ? 'on' : ''}" data-x="${x.id}">${x.n} +${ar(x.p)} ${__('ر.س')}${cart[x.id] ? ' ✓' + ar(cart[x.id]) : ''}</button>`,
-    ).join(' ');
-  };
-  $('#ex').onclick = (e) => {
-    const b = e.target.closest('[data-x]');
-    if (b) add(b.dataset.x, 1);
-  };
-
   // microscope
   let cur = null,
     q = 1,
     mg = 40,
     last = null,
-    sz = null;
+    sz = null,
+    picked = new Set(), // add-ons chosen for a cake
+    words = ''; // what to write on it
   const ZM = { 10: 0.42, 40: 1, 100: 2.7 };
   const openScope = (id) => {
     cur = P.find((y) => y.id === id);
     sz = defaultSize(cur);
+    picked = new Set();
+    words = '';
     q = 1;
     mg = 40;
     last = document.activeElement;
@@ -137,12 +141,15 @@ import { shrinkImage } from './shrink.js';
     $('#scope').classList.add('on');
     $('#scope .x').focus();
   };
+  const withExtras = (x) => x.c === 'cake' && X.length;
+  const unitPrice = () =>
+    (cur.sizes ? sizeOf(cur, sz).p : cur.p) + [...picked].reduce((a, id) => a + (X.find((e) => e.id === id)?.p || 0), 0);
   const drawScope = () => {
     const x = cur,
-      up = x.sizes ? sizeOf(x, sz).p : x.p;
+      up = unitPrice();
     $('#scopeCard').innerHTML = `<button class="x" type="button" aria-label="${__('إغلاق')}">✕</button>
  <div class="lensW"><div class="lens"><div class="zm" id="zm" style="--z:${ZM[mg]};--zo:${mg === 100 && !x.img ? '68% 50%' : '50% 50%'}">${ck(x, mg === 100)}</div><span class="scaleBar"><i style="width:${mg === 10 ? 18 : mg === 40 ? 42 : 80}%"></i><b>${mg === 10 ? '1 cm' : mg === 40 ? '2 mm' : '500 µm'}</b></span></div><div class="mag" role="group" aria-label="${__('التكبير')}">${[10, 40, 100].map((m) => `<button type="button" data-m="${m}" aria-pressed="${m === mg}">×${m}</button>`).join('')}</div><p class="small" style="text-align:center;margin:8px 0 0">${mg === 100 ? '×100: ' + __('القوام من قريب') : mg === 10 ? '×10: ' + __('الحبة كاملة') : '×40: ' + __('التفاصيل')}</p></div>
- <div><span class="hudS">${code(x)} · SPECIMEN · ×${mg}</span><h3 id="sT">${x.n}</h3><p class="hand" style="font-size:20px;color:var(--brown);margin:2px 0 0">${x.l}</p>
+ <div><span class="hudS">${code(x)} · SPECIMEN · ×${mg}</span><h3 id="sT">${x.n}</h3><p class="hand" style="font-size:16px;color:var(--brown);margin:4px 0 0">${x.l}</p>
  <table class="spec"><tr><td>${__('التصنيف')}</td><td>${KEY[x.c][0]}</td></tr>${x.sizes ? '' : `<tr><td>${__('السعر')}</td><td>${ar(x.p)} ${__('ر.س، تشمل التزيين')}</td></tr>`}<tr><td>${__('مسببات الحساسية')}</td><td><a href="#/allergens">${__('شوف صفحة الحساسية')}</a></td></tr></table>
  ${
    x.sizes
@@ -152,6 +159,19 @@ import { shrinkImage } from './shrink.js';
              `<button type="button" data-sz="${esc(s.k)}" aria-pressed="${s.k === sz}">${esc(s.n)} <small>${ar(s.p)} ${__('ر.س')}</small></button>`,
          )
          .join('')}</div>`
+     : ''
+ }
+ ${
+   withExtras(x)
+     ? `<p class="exT">${__('الإضافات')}</p><div class="sz ex" role="group" aria-label="${__('الإضافات')}">${X.map(
+         (e) =>
+           `<button type="button" data-ex="${esc(e.id)}" aria-pressed="${picked.has(e.id)}">${esc(e.n)} <small>+${ar(e.p)} ${__('ر.س')}</small></button>`,
+       ).join('')}</div>${X.filter((e) => e.txt)
+         .map(
+           (e) =>
+             `<label class="exTxt" data-for="${esc(e.id)}" ${picked.has(e.id) ? '' : 'hidden'}><span>${__('وش نكتب على الكيكة؟')}</span><input type="text" id="exW" maxlength="${TXT_MAX}" value="${esc(words)}" placeholder="${__('مثلاً: Happy Birthday')}" autocomplete="off"><small><b id="exN">${ar(words.length)}</b>/${ar(TXT_MAX)}</small></label>`,
+         )
+         .join('')}`
      : ''
  }
  <div class="row"><div class="qty"><button type="button" id="qm" aria-label="${__('أقل')}">−</button><span id="qv">${ar(q)}</span><button type="button" id="qp" aria-label="${__('أكثر')}">+</button></div><b style="font-size:22px" id="qt">${ar(up * q)} ${__('ر.س')}</b></div>
@@ -184,17 +204,46 @@ import { shrinkImage } from './shrink.js';
       drawScope();
       return;
     }
+    if (b.dataset.ex) {
+      picked.has(b.dataset.ex) ? picked.delete(b.dataset.ex) : picked.add(b.dataset.ex);
+      b.setAttribute('aria-pressed', picked.has(b.dataset.ex));
+      const box = $(`.exTxt[data-for="${b.dataset.ex}"]`);
+      if (box) {
+        box.hidden = !picked.has(b.dataset.ex);
+        if (!box.hidden) $('#exW').focus();
+      }
+      $('#qt').textContent = ar(unitPrice() * q) + (' ' + __('ر.س'));
+      return;
+    }
     if (b.id === 'qp' || b.id === 'qm') {
       q = Math.max(1, q + (b.id === 'qp' ? 1 : -1));
       $('#qv').textContent = ar(q);
-      $('#qt').textContent = ar((cur.sizes ? sizeOf(cur, sz).p : cur.p) * q) + (' ' + __('ر.س'));
+      $('#qt').textContent = ar(unitPrice() * q) + (' ' + __('ر.س'));
       return;
     }
     if (b.id === 'addS') {
+      const wants = X.find((e) => e.txt && picked.has(e.id));
+      if (wants && !words.trim()) {
+        toast(__('اكتب الكلام اللي تبيه على الكيكة'));
+        $('#exW').focus();
+        return;
+      }
       add(cur.sizes ? cur.id + '~' + sz : cur.id, q);
+      // each chosen add-on goes in once per cake
+      picked.forEach((id) => add(id, q));
+      if (wants) {
+        notes[wants.id] = words.trim();
+        bag();
+      }
       closeScope();
     }
   };
+
+  $('#scope').addEventListener('input', (e) => {
+    if (e.target.id !== 'exW') return;
+    words = e.target.value.slice(0, TXT_MAX);
+    $('#exN').textContent = ar(words.length);
+  });
 
   // periodic table of events
   const EL = NC.events;
@@ -363,7 +412,6 @@ import { shrinkImage } from './shrink.js';
     void b.offsetWidth;
     b.classList.add('bump');
     drawSlides();
-    drawEx();
     lines();
   };
   const add = (id, n) => {
@@ -377,10 +425,10 @@ import { shrinkImage } from './shrink.js';
       ? ks
           .map((k) => {
             const x = byId(k);
-            return `<div class="li">${x.img || x.d ? ck(x) : '<span style="text-align:center">✦</span>'}<div><b>${x.n}</b><div class="small">${ar(cart[k])} × ${ar(x.p)} ${__('ر.س')}</div></div><div class="qty"><button type="button" data-dec="${k}" aria-label="${__('أقل')}">−</button><span>${ar(cart[k])}</span><button type="button" data-inc="${k}" aria-label="${__('أكثر')}">+</button></div></div>`;
+            return `<div class="li">${x.img || x.d ? ck(x) : '<span style="text-align:center">✦</span>'}<div><b>${x.n}</b>${notes[k] ? `<div class="small note">«${esc(notes[k])}»</div>` : ''}<div class="small">${ar(cart[k])} × ${ar(x.p)} ${__('ر.س')}</div></div><div class="qty"><button type="button" data-dec="${k}" aria-label="${__('أقل')}">−</button><span>${ar(cart[k])}</span><button type="button" data-inc="${k}" aria-label="${__('أكثر')}">+</button></div></div>`;
           })
           .join('')
-      : `<div style="text-align:center;padding:20px 0"><img src="/images/brand/m-wave.png" alt="" width="120"><p class="hand" style="font-size:24px;margin:6px 0">${__('البوكس فاضي… الشرائح تنتظرك.')}</p></div>`;
+      : `<div style="text-align:center;padding:20px 0"><img src="/images/brand/m-wave.png" alt="" width="120"><p class="hand" style="font-size:18px;margin:6px 0">${__('البوكس فاضي… الشرائح تنتظرك.')}</p></div>`;
     $('#sum').textContent = ar(total()) + (' ' + __('ر.س'));
   };
   $('#lines').onclick = (e) => {
@@ -631,7 +679,7 @@ import { shrinkImage } from './shrink.js';
     fd.append('address', info.addr);
     fd.append('notes', info.note);
     fd.append('save_address', info.save ? 1 : 0);
-    fd.append('items', JSON.stringify(Object.entries(cart).map(([k, v]) => ({ key: k, qty: v }))));
+    fd.append('items', JSON.stringify(Object.entries(cart).map(([k, v]) => ({ key: k, qty: v, ...(notes[k] ? { note: notes[k] } : {}) }))));
     btn.dataset.busy = __('جاري إرسال الطلب…');
     busy(btn);
     fd.append('receipt', await shrinkImage(file));
@@ -670,7 +718,6 @@ import { shrinkImage } from './shrink.js';
   });
   drawKey();
   drawSlides();
-  drawEx();
   drawPT();
   lines();
   $('#cnt').textContent = Object.values(cart).reduce((a, v) => a + v, 0);

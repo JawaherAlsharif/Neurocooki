@@ -38,6 +38,7 @@ class ExtraController extends Controller
             'price' => ['required', 'integer', 'min:0'],
         ]);
         $data['is_active'] = $request->boolean('is_active');
+        $data['asks_text'] = $request->boolean('asks_text');
 
         return $data;
     }

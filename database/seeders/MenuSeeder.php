@@ -51,7 +51,7 @@ class MenuSeeder extends Seeder
 
         // add-ons for the Neuro Tower (from the instagram post)
         foreach ([['أعواد تزيين', 'Decor picks', 3], ['شمعة', 'Candle', 3], ['كتابة على السكر', 'Sugar lettering', 5]] as [$ar, $en, $price]) {
-            Extra::updateOrCreate(['name_en' => $en], ['name_ar' => $ar, 'price' => $price]);
+            Extra::updateOrCreate(['name_en' => $en], ['name_ar' => $ar, 'price' => $price, 'asks_text' => $en === 'Sugar lettering']);
         }
     }
 }

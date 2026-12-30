@@ -25,7 +25,7 @@ class OrderPricing
             }
 
             $lines[] = str_starts_with($key, 'x')
-                ? $this->extraLine($key, $qty)
+                ? $this->extraLine($key, $qty, $row['note'] ?? null)
                 : $this->productLine($key, $qty);
         }
 
@@ -62,14 +62,24 @@ class OrderPricing
             // the size name is kept as text, so old orders read right if sizes change
             'size' => $size ? $product->sizeName($size, 'ar') : null,
             'size_code' => $size,
+            'note' => null,
             'quantity' => $qty,
             'unit_price' => $product->priceFor($size),
         ];
     }
 
-    private function extraLine(string $key, int $qty): array
+    private function extraLine(string $key, int $qty, mixed $note): array
     {
         $extra = Extra::where('is_active', true)->find((int) substr($key, 1)) ?? $this->fail();
+
+        // an add-on like sugar lettering needs the words to write, kept short
+        $note = $extra->asks_text ? trim(strip_tags((string) $note)) : '';
+        if ($extra->asks_text && $note === '') {
+            $this->fail(__('اكتب الكلام اللي تبيه على الكيكة'));
+        }
+        if (mb_strlen($note) > Extra::TEXT_MAX) {
+            $this->fail(__('الكتابة على الكيكة لازم تكون :n حرف أو أقل', ['n' => Extra::TEXT_MAX]));
+        }
 
         return [
             'product_id' => null,
@@ -77,15 +87,16 @@ class OrderPricing
             'name' => $extra->name_ar,
             'size' => null,
             'size_code' => null,
+            'note' => $note ?: null,
             'quantity' => $qty,
             'unit_price' => $extra->price,
         ];
     }
 
-    private function fail(): never
+    private function fail(?string $message = null): never
     {
         throw ValidationException::withMessages([
-            'items' => __('في مشكلة بالبوكس، حدّثي الصفحة وجربي مرة ثانية'),
+            'items' => $message ?? __('في مشكلة بالبوكس، حدّثي الصفحة وجربي مرة ثانية'),
         ]);
     }
 }

@@ -32,19 +32,20 @@
 
 <section class="mt-10">
  <h2 class="mb-1 text-lg font-bold">الإضافات</h2>
- <p class="mb-4 text-sm text-brown">تظهر مع الكيك (شموع، تزيين…).</p>
+ <p class="mb-4 text-sm text-brown">تظهر داخل نافذة الكيك (شموع، تزيين…). «يطلب كتابة» يفتح للعميل خانة يكتب فيها الكلام، بحد ٢٥ حرف.</p>
  <div class="card overflow-x-auto p-0">
   <table class="table">
-   <thead class="max-md:hidden"><tr><th>الاسم بالعربي</th><th>بالإنجليزي</th><th>السعر</th><th>ظاهر</th><th></th></tr></thead>
+   <thead class="max-md:hidden"><tr><th>الاسم بالعربي</th><th>بالإنجليزي</th><th>السعر</th><th>يطلب كتابة</th><th>ظاهر</th><th></th></tr></thead>
    <tbody>
    @foreach ($extras as $extra)
     <tr>
-     <td colspan="5" class="p-0">
-      <form method="POST" action="{{ route('admin.extras.update', $extra) }}" class="grid grid-cols-2 md:grid-cols-[1fr_1fr_110px_70px_auto] items-center gap-3 px-4 py-2">
+     <td colspan="6" class="p-0">
+      <form method="POST" action="{{ route('admin.extras.update', $extra) }}" class="grid grid-cols-2 md:grid-cols-[1fr_1fr_110px_90px_70px_auto] items-center gap-3 px-4 py-2">
        @csrf @method('PUT')
        <input name="name_ar" value="{{ $extra->name_ar }}" class="input" aria-label="الاسم بالعربي">
        <input name="name_en" value="{{ $extra->name_en }}" class="input" dir="ltr" aria-label="الاسم بالإنجليزي">
        <input name="price" type="number" min="0" value="{{ $extra->price }}" class="input" aria-label="السعر">
+       <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="asks_text" value="1" @checked($extra->asks_text) class="size-5 accent-[#5a2e22]"><span class="md:hidden">يطلب كتابة</span></label>
        <input type="checkbox" name="is_active" value="1" @checked($extra->is_active) class="size-5 accent-[#5a2e22]" aria-label="ظاهر">
        <div class="flex gap-2"><button class="btn-ghost py-1">حفظ</button><button form="del-extra-{{ $extra->id }}" class="btn-danger py-1" aria-label="حذف">@include('admin._icon', ['name' => 'trash', 'class' => 'size-4'])</button></div>
       </form>
@@ -53,12 +54,13 @@
     </tr>
    @endforeach
     <tr class="bg-cream/50">
-     <td colspan="5" class="p-0">
-      <form method="POST" action="{{ route('admin.extras.store') }}" class="grid grid-cols-2 md:grid-cols-[1fr_1fr_110px_70px_auto] items-center gap-3 px-4 py-3">
+     <td colspan="6" class="p-0">
+      <form method="POST" action="{{ route('admin.extras.store') }}" class="grid grid-cols-2 md:grid-cols-[1fr_1fr_110px_90px_70px_auto] items-center gap-3 px-4 py-3">
        @csrf
        <input name="name_ar" placeholder="إضافة جديدة" class="input" required>
        <input name="name_en" placeholder="New extra" class="input" dir="ltr" required>
        <input name="price" type="number" min="0" placeholder="السعر" class="input" required>
+       <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="asks_text" value="1" class="size-5 accent-[#5a2e22]"><span class="md:hidden">يطلب كتابة</span></label>
        <input type="checkbox" name="is_active" value="1" checked class="size-5 accent-[#5a2e22]" aria-label="ظاهر">
        <button class="btn-primary py-1.5">@include('admin._icon', ['name' => 'plus', 'class' => 'size-4']) إضافة</button>
       </form>

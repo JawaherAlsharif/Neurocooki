@@ -1,10 +1,9 @@
 <section class="shop" id="shop">
  <div class="wrap">
-  <span class="tag">{{ __('العيّنات') }}</span><h2 class="h2">{{ __('شرائح اليوم') }}</h2><p class="sub">{{ __('اضغط على أي شريحة وشوفها تحت المجهر.') }}</p>
+  <span class="tag">{{ __('العيّنات') }}</span><h2 class="h2">{{ __('شرائح اليوم') }}</h2><p class="sub">{{ __('اضغط على أي شريحة وشوف تفاصيلها.') }}</p>
   <div class="key" role="group" aria-label="{{ __('مفتاح العيّنات') }}"><span class="k">KEY</span><span id="key"></span></div>
   <div class="slides" id="slides"></div>
   <div class="shopFoot">
-   <div class="extras"><b>{{ __('إضافات برج نيرو:') }}</b><span id="ex"></span></div>
    <div class="menuNote"><div class="nc"><img class="mas" src="{{ asset('images/brand/m-chef.png') }}" alt="{{ __('نيروكوكي بقبعة الطباخ') }}">{{ __('لا تحتار… كلنا حلوين. بس أنا الأحلى طبعاً 😌') }}<small>— {{ __('نيروكوكي') }}</small></div></div>
   </div>
   

@@ -122,7 +122,7 @@ class Order extends Model
                 }
 
                 if ($item->extra?->is_active) {
-                    return ['key' => 'x'.$item->extra->id, 'qty' => $item->quantity];
+                    return ['key' => 'x'.$item->extra->id, 'qty' => $item->quantity, 'note' => $item->note];
                 }
 
                 return null;

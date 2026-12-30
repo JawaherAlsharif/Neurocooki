@@ -57,6 +57,22 @@ class OrderTest extends TestCase
         Storage::disk('local')->assertExists($order->receipt_path);
     }
 
+    public function test_sugar_lettering_needs_short_words_and_keeps_them(): void
+    {
+        $lettering = Extra::firstWhere('name_en', 'Sugar lettering');
+        $items = fn (array $row) => json_encode([['key' => 'nt', 'qty' => 1], ['key' => 'x'.$lettering->id, 'qty' => 1] + $row]);
+
+        // no words, or too many
+        $this->actingAs($this->customer)->postJson('/orders', $this->payload(['items' => $items([])]))
+            ->assertJsonValidationErrors(['items' => 'اكتب الكلام اللي تبيه على الكيكة']);
+        $this->actingAs($this->customer)->postJson('/orders', $this->payload(['items' => $items(['note' => str_repeat('a', 26)])]))
+            ->assertJsonValidationErrors('items');
+
+        $this->actingAs($this->customer)->postJson('/orders', $this->payload(['items' => $items(['note' => ' Happy Birthday <b>'])]))
+            ->assertCreated();
+        $this->assertSame('Happy Birthday', Order::first()->items->firstWhere('extra_id', $lettering->id)->note);
+    }
+
     public function test_receipt_is_required(): void
     {
         $this->actingAs($this->customer)->postJson('/orders', $this->payload(['receipt' => null]))

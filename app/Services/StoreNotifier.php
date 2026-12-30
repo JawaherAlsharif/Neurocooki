@@ -29,7 +29,7 @@ class StoreNotifier
         }
 
         // the team
-        $items = $order->items->map(fn ($i) => $i->quantity.'× '.$i->name.($i->size ? ' ('.$i->size.')' : ''))->implode('، ');
+        $items = $order->items->map(fn ($i) => $i->quantity.'× '.$i->name.($i->size ? ' ('.$i->size.')' : '').($i->note ? ' «'.$i->note.'»' : ''))->implode('، ');
         $this->toTeam('orders', new NoticeMail(
             "طلب جديد {$order->code} · {$order->total} ر.س",
             [
