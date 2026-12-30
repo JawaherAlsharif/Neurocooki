@@ -58,7 +58,7 @@
    <span class="tag">Scientifically Perfect Cookies</span>
    <h1>{{ __('كوكيز انخبزت في') }} <em>{{ __('مختبر') }}</em>… {{ __('مو مطبخ') }}</h1>
    <p>{{ __('نيروكوكي بدأ من شغفين: عالم الأحياء والكوكيز.') }}<br>{{ __('كل حبة عندنا عيّنة لها رقمها وشخصيتها.') }}</p>
-   <div class="ctas"><a class="btn" href="#shop">{{ __('شوف العيّنات') }}</a><a class="btn alt" href="#about">{{ __('تعرّف علينا') }}</a></div>
+   <div class="ctas"><a class="btn alt" href="#about">{{ __('تعرّف علينا') }}</a><a class="btn" href="#shop">{{ __('شوف العيّنات') }}</a></div>
   </div>
  </div>
  <svg class="drip" style="fill:var(--paper);transform:scaleY(-1);position:relative;z-index:2;margin-top:-30px" aria-hidden="true"><use href="#dripTop"/></svg>

@@ -1523,6 +1523,8 @@ body {
 .cell {
   position: relative;
   aspect-ratio: 1/1.1;
+  min-height: 0;
+  overflow: hidden;
   border: 2.5px solid var(--deep);
   border-radius: 8px;
   padding: 6px 7px;
@@ -1559,6 +1561,12 @@ button.cell:focus-visible {
   font-size: 11px;
   font-weight: 600;
   line-height: 1.25;
+  /* long names stop at two lines so every tile keeps the same size */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 .cell.on {
   box-shadow: 0 0 0 4px var(--orange);
@@ -1614,14 +1622,22 @@ button.cell:focus-visible {
   height: 100%;
   object-fit: contain;
 }
+.notch .ph:not(:has(img)) {
+  /* no photo yet: the element itself is the picture */
+  background-image: radial-gradient(rgba(255, 250, 244, 0.16) 1.5px, transparent 2px) !important;
+  background-size: 18px 18px !important;
+  align-content: center;
+  gap: 6px;
+}
+.notch .ph .sym {
+  font-size: clamp(54px, 7vw, 86px);
+  line-height: 1;
+}
 .notch .ph small {
-  position: absolute;
-  bottom: 10px;
-  right: 12px;
-  left: 12px;
-  font: 500 12px 'IBM Plex Sans Arabic';
+  font: 600 14px 'IBM Plex Sans Arabic';
   text-align: center;
-  opacity: 0.85;
+  opacity: 0.9;
+  padding: 0 16px;
 }
 .notch .ph .big {
   position: absolute;

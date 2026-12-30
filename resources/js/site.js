@@ -209,10 +209,10 @@ import { shrinkImage } from './shrink.js';
     }
   let selEl = EL[0];
   const cellEl = (e) =>
-    `<button class="cell ${e.g} ${e === selEl ? 'on' : ''}" type="button" data-z="${e.z}" style="grid-column:${gc(e.pos[0])};grid-row:${e.pos[1]}" aria-label="${e.n}"><span class="z">${e.z}</span><span class="sym">${e.s}</span><span class="nm">${e.n}</span></button>`;
+    `<button class="cell ${e.g} ${e === selEl ? 'on' : ''}" type="button" data-z="${e.z}" style="grid-column:${gc(e.pos[0])};grid-row:${e.pos[1]}" aria-label="${e.n}" title="${e.n}"><span class="z">${e.z}</span><span class="sym">${e.s}</span><span class="nm">${e.n}</span></button>`;
   const notch = () => {
     const e = selEl;
-    return `<div class="notch" aria-live="polite"><div class="ph" style="background:${e.img ? '#3B241C' : e.c}">${e.img ? `<img src="${e.img}" alt="${__('من مشاركتنا في')} ${e.n}">` : `<span class="big en">${String(e.z).padStart(2, '0')} · ${e.s}</span>${e.s}<small>${__('صورة المشاركة الحقيقية تنحط هنا')}</small>`}</div><div class="inf"><span class="k">ELEMENT ${String(e.z).padStart(2, '0')}</span><h3>${e.n}</h3><table>${e.host && e.host !== e.n ? `<tr><td>${__('الجهة')}</td><td>${e.host}</td></tr>` : ''}<tr><td>${__('المكان')}</td><td>${e.place || __('يُضاف')}</td></tr><tr><td>${__('وش قدّمنا')}</td><td>${e.served || __('يُضاف (النكهات والكمية)')}</td></tr></table></div></div>`;
+    return `<div class="notch" aria-live="polite"><div class="ph" style="background:${e.img ? '#3B241C' : e.c}">${e.img ? `<img src="${e.img}" alt="${__('من مشاركتنا في')} ${e.n}">` : `<span class="big en">${String(e.z).padStart(2, '0')} · ${e.s}</span><span class="sym">${e.s}</span>`}</div><div class="inf"><span class="k">ELEMENT ${String(e.z).padStart(2, '0')}</span><h3>${e.n}</h3><table>${e.host && e.host !== e.n ? `<tr><td>${__('الجهة')}</td><td>${e.host}</td></tr>` : ''}${e.place ? `<tr><td>${__('المكان')}</td><td>${e.place}</td></tr>` : ''}${e.served ? `<tr><td>${__('وش قدّمنا')}</td><td>${e.served}</td></tr>` : ''}</table></div></div>`;
   };
   const drawPT = () => {
     $('#pt').innerHTML =
