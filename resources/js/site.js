@@ -39,6 +39,14 @@ import { shrinkImage } from './shrink.js';
     cake: [__('الكيك'), fromPrice('cake'), '#B94A48'],
   };
   const byId = (id) => {
+    // a cake with its add-ons is one line: "nt+x1+x3", "#2" when the writing differs
+    if (id.includes('+')) {
+      const [main, ...rest] = id.split('#')[0].split('+');
+      const base = byId(main);
+      const ex = rest.map((e) => X.find((y) => y.id === e));
+      if (!base || ex.some((e) => !e)) return null;
+      return { ...base, key: id, bp: base.p, ex, p: base.p + ex.reduce((a, e) => a + e.p, 0) };
+    }
     const [b, z] = id.split('~');
     const x = P.find((y) => y.id === b) || X.find((y) => y.id === b);
     if (!x) return x;
@@ -48,7 +56,7 @@ import { shrinkImage } from './shrink.js';
     return { ...x, key: id, p: x.p != null ? x.p : lowest(x) || 0 };
   };
   const inBox = (id) =>
-    Object.entries(cart).reduce((a, [k, v]) => a + (k === id || k.startsWith(id + '~') ? v : 0), 0);
+    Object.entries(cart).reduce((a, [k, v]) => a + (k === id || k.startsWith(id + '~') || k.startsWith(id + '+') ? v : 0), 0);
   const priceTxt = (x) => (x.sizes ? `${__('من')} ${ar(lowest(x))} ${__('ر.س')}` : `${ar(x.p)} ${__('ر.س')}`);
   // start the microscope on the middle size (regular when there are two)
   const defaultSize = (x) => (x.sizes ? x.sizes[Math.floor(x.sizes.length / 2)].k : null);
@@ -228,10 +236,15 @@ import { shrinkImage } from './shrink.js';
         $('#exW').focus();
         return;
       }
-      // each chosen add-on goes in once per cake, the message names the cake
-      picked.forEach((id) => add(id, q, true));
-      if (wants) notes[wants.id] = words.trim();
-      add(cur.sizes ? cur.id + '~' + sz : cur.id, q);
+      // the cake and its add-ons go in as one line
+      const base = (cur.sizes ? cur.id + '~' + sz : cur.id) + [...picked].sort().map((id) => '+' + id).join('');
+      let key = base;
+      if (wants) {
+        const w = words.trim();
+        for (let n = 2; cart[key] && notes[key] !== w; n++) key = base + '#' + n;
+        notes[key] = w;
+      }
+      add(key, q);
       closeScope();
     }
   };
@@ -416,13 +429,22 @@ import { shrinkImage } from './shrink.js';
     bag();
     if (!quiet) toast(byId(id).n + (' ' + __('انحطت في البوكس')));
   };
+  // add-ons listed under their cake
+  const subs = (x, k) =>
+    x.ex
+      ? `<div class="small">${ar(x.bp)} ${__('ر.س')}</div><ul class="subs">${x.ex
+          .map((e) => `<li>+ ${esc(e.n)}${e.txt && notes[k] ? ` <span class="note">«${esc(notes[k])}»</span>` : ''} <small>${ar(e.p)} ${__('ر.س')}</small></li>`)
+          .join('')}</ul>`
+      : notes[k]
+        ? `<div class="small note">«${esc(notes[k])}»</div>`
+        : '';
   const lines = () => {
     const ks = Object.keys(cart);
     $('#lines').innerHTML = ks.length
       ? ks
           .map((k) => {
             const x = byId(k);
-            return `<div class="li">${x.img || x.d ? ck(x) : '<span style="text-align:center">✦</span>'}<div><b>${x.n}</b>${notes[k] ? `<div class="small note">«${esc(notes[k])}»</div>` : ''}<div class="small">${ar(cart[k])} × ${ar(x.p)} ${__('ر.س')}</div></div><div class="qty"><button type="button" data-dec="${k}" aria-label="${__('أقل')}">−</button><span>${ar(cart[k])}</span><button type="button" data-inc="${k}" aria-label="${__('أكثر')}">+</button></div></div>`;
+            return `<div class="li">${x.img || x.d ? ck(x) : '<span style="text-align:center">✦</span>'}<div><b>${x.n}</b>${subs(x, k)}<div class="small">${ar(cart[k])} × ${ar(x.p)} ${__('ر.س')}</div></div><div class="qty"><button type="button" data-dec="${k}" aria-label="${__('أقل')}">−</button><span>${ar(cart[k])}</span><button type="button" data-inc="${k}" aria-label="${__('أكثر')}">+</button></div></div>`;
           })
           .join('')
       : `<div style="text-align:center;padding:20px 0"><img src="/images/brand/m-wave.png" alt="" width="120"><p class="hand" style="font-size:18px;margin:6px 0">${__('البوكس فاضي… الشرائح تنتظرك.')}</p></div>`;
@@ -510,7 +532,7 @@ import { shrinkImage } from './shrink.js';
     return `<h3>${__('ملخص الطلب')}</h3>${ks
       .map((k) => {
         const x = byId(k);
-        return `<div class="sumL">${x.img || x.d ? ck(x) : '<span style="width:42px;text-align:center">✦</span>'}<div><b>${x.n}</b><br><span class="small">${ar(cart[k])} × ${ar(x.p)} ${__('ر.س')}</span></div><b>${ar(cart[k] * x.p)}</b></div>`;
+        return `<div class="sumL">${x.img || x.d ? ck(x) : '<span style="width:42px;text-align:center">✦</span>'}<div><b>${x.n}</b>${subs(x, k)}<span class="small">${ar(cart[k])} × ${ar(x.p)} ${__('ر.س')}</span></div><b>${ar(cart[k] * x.p)}</b></div>`;
       })
       .join(
         '',
@@ -538,7 +560,7 @@ import { shrinkImage } from './shrink.js';
         Object.keys(cart)
           .map((k) => {
             const x = byId(k);
-            return `<div class="li">${x.img || x.d ? ck(x) : '<span style="text-align:center">✦</span>'}<div><b>${x.n}</b><div class="small">${ar(x.p)} ${__('ر.س للحبة')}</div></div><div class="qty"><button type="button" data-cdec="${k}" aria-label="${__('أقل')}">−</button><span>${ar(cart[k])}</span><button type="button" data-cinc="${k}" aria-label="${__('أكثر')}">+</button></div></div>`;
+            return `<div class="li">${x.img || x.d ? ck(x) : '<span style="text-align:center">✦</span>'}<div><b>${x.n}</b>${x.ex ? subs(x, k) : `<div class="small">${ar(x.p)} ${__('ر.س للحبة')}</div>`}</div><div class="qty"><button type="button" data-cdec="${k}" aria-label="${__('أقل')}">−</button><span>${ar(cart[k])}</span><button type="button" data-cinc="${k}" aria-label="${__('أكثر')}">+</button></div></div>`;
           })
           .join('') || '<p>' + __('البوكس فاضي.') + '</p>'
       }</div></div><div class="navBtns"><a class="btn alt" href="#shop">${__('أضف عيّنات')}</a><button class="btn" type="button" data-go="1" ${Object.keys(cart).length ? '' : 'disabled'}>${__('التالي: بيانات الطلب')}</button></div>`;
@@ -676,7 +698,17 @@ import { shrinkImage } from './shrink.js';
     fd.append('address', info.addr);
     fd.append('notes', info.note);
     fd.append('save_address', info.save ? 1 : 0);
-    fd.append('items', JSON.stringify(Object.entries(cart).map(([k, v]) => ({ key: k, qty: v, ...(notes[k] ? { note: notes[k] } : {}) }))));
+    let g = 0;
+    const items = Object.entries(cart).flatMap(([k, v]) => {
+      const x = byId(k);
+      if (!x.ex) return [{ key: k, qty: v, ...(notes[k] ? { note: notes[k] } : {}) }];
+      g++;
+      return [
+        { key: k.split('#')[0].split('+')[0], qty: v, g },
+        ...x.ex.map((e) => ({ key: e.id, qty: v, g, ...(e.txt && notes[k] ? { note: notes[k] } : {}) })),
+      ];
+    });
+    fd.append('items', JSON.stringify(items));
     btn.dataset.busy = __('جاري إرسال الطلب…');
     busy(btn);
     fd.append('receipt', await shrinkImage(file));
@@ -695,7 +727,10 @@ import { shrinkImage } from './shrink.js';
       ordNo = d.code;
       ordUrl = d.url;
       sentItems = Object.keys(cart)
-        .map((k) => `${byId(k).n} × ${cart[k]}`)
+        .map((k) => {
+          const x = byId(k);
+          return `${x.n}${x.ex ? ' (' + x.ex.map((e) => e.n + (e.txt && notes[k] ? ' «' + notes[k] + '»' : '')).join(' + ') + ')' : ''} × ${cart[k]}`;
+        })
         .join(__('،') + ' ');
       for (const k in cart) delete cart[k];
       bag();

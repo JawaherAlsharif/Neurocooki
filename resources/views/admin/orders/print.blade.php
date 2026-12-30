@@ -19,8 +19,10 @@
  <table class="table mt-6">
   <thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th class="text-end">المجموع</th></tr></thead>
   <tbody>
-  @foreach ($order->items as $item)
-   <tr><td>{{ $item->name }} @if ($item->size)({{ $item->size }})@endif @if ($item->note)«{{ $item->note }}»@endif</td><td>{{ $item->quantity }}</td><td>{{ $item->unit_price }}</td><td class="text-end">{{ $item->subtotal() }} ر.س</td></tr>
+  @foreach ($order->itemGroups() as $group)
+   @foreach ($group as $item)
+   <tr><td @class(['ps-8 text-brown' => ! $loop->first])>@unless ($loop->first)+ @endunless{{ $item->name }} @if ($item->size)({{ $item->size }})@endif @if ($item->note)«{{ $item->note }}»@endif</td><td>{{ $item->quantity }}</td><td>{{ $item->unit_price }}</td><td class="text-end">{{ $item->subtotal() }} ر.س</td></tr>
+   @endforeach
   @endforeach
   </tbody>
  </table>

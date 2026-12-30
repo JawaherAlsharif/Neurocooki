@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 class Order extends Model
@@ -107,6 +108,14 @@ class Order extends Model
     }
 
     // cart lines for "order again", skipping anything no longer sold
+    /**
+     * Order lines with each cake's add-ons kept together: the cake first, then its add-ons.
+     */
+    public function itemGroups(): Collection
+    {
+        return $this->items->groupBy(fn (OrderItem $i) => $i->group_no ? 'g'.$i->group_no : 'i'.$i->id)->values();
+    }
+
     public function reorderItems(): array
     {
         return $this->items()->with(['product', 'extra'])->get()
@@ -118,11 +127,11 @@ class Order extends Model
                         return null;
                     }
 
-                    return ['key' => $product->slug.($product->hasSizes() ? '~'.$item->size_code : ''), 'qty' => $item->quantity];
+                    return ['key' => $product->slug.($product->hasSizes() ? '~'.$item->size_code : ''), 'qty' => $item->quantity] + array_filter(['g' => $item->group_no]);
                 }
 
                 if ($item->extra?->is_active) {
-                    return ['key' => 'x'.$item->extra->id, 'qty' => $item->quantity, 'note' => $item->note];
+                    return ['key' => 'x'.$item->extra->id, 'qty' => $item->quantity, 'note' => $item->note] + array_filter(['g' => $item->group_no]);
                 }
 
                 return null;

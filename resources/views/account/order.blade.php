@@ -41,8 +41,10 @@
 <div class="acTwo">
  <section class="card">
   <h3>{{ __('البوكس') }}</h3>
-  @foreach ($order->items as $item)
-   <div class="acLine"><span>{{ $item->quantity }} × {{ $item->product?->t('name') ?? $item->extra?->t('name') ?? $item->name }}@if ($item->size) <small>· {{ ($item->size_code ? $item->product?->sizeName($item->size_code) : null) ?? $item->size }}</small>@endif @if ($item->note)<small>«{{ $item->note }}»</small>@endif</span><b>{{ $item->subtotal() }} {{ __('ر.س') }}</b></div>
+  @foreach ($order->itemGroups() as $group)
+   @foreach ($group as $item)
+   <div @class(['acLine', 'acSub' => ! $loop->first])><span>@if ($loop->first){{ $item->quantity }} × @else+ @endif{{ $item->product?->t('name') ?? $item->extra?->t('name') ?? $item->name }}@if ($item->size) <small>· {{ ($item->size_code ? $item->product?->sizeName($item->size_code) : null) ?? $item->size }}</small>@endif @if ($item->note)<small>«{{ $item->note }}»</small>@endif</span><b>{{ $item->subtotal() }} {{ __('ر.س') }}</b></div>
+   @endforeach
   @endforeach
   <div class="acLine acTotal"><span>{{ __('المجموع') }}</span><b>{{ $order->total }} {{ __('ر.س') }}</b></div>
   <p class="small">+ {{ __('رسوم التوصيل حسب الحي') }}</p>

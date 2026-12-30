@@ -108,8 +108,10 @@
    <table class="table">
     <thead><tr><th>الصنف</th><th>الكمية</th><th>سعر الحبة</th><th class="text-end">المجموع</th></tr></thead>
     <tbody>
-    @foreach ($order->items as $item)
-     <tr><td class="font-semibold">{{ $item->name }} @if ($item->size)<span class="text-brown">· {{ $item->size }}</span>@endif @if ($item->note)<span class="mt-1 block w-fit rounded-lg bg-peach/40 px-2 py-0.5 text-sm">«{{ $item->note }}»</span>@endif</td><td>{{ $item->quantity }}</td><td>{{ $item->unit_price }} ر.س</td><td class="text-end font-bold">{{ $item->subtotal() }} ر.س</td></tr>
+    @foreach ($order->itemGroups() as $group)
+     @foreach ($group as $item)
+     <tr @class(['text-sm text-brown [&>td]:pt-0' => ! $loop->first])><td @class(['font-semibold' => $loop->first, 'ps-8' => ! $loop->first])>@unless ($loop->first)+ @endunless{{ $item->name }} @if ($item->size)<span class="text-brown">· {{ $item->size }}</span>@endif @if ($item->note)<span class="mt-1 block w-fit rounded-lg bg-peach/40 px-2 py-0.5 text-sm">«{{ $item->note }}»</span>@endif</td><td>{{ $item->quantity }}</td><td>{{ $item->unit_price }} ر.س</td><td class="text-end font-bold">{{ $item->subtotal() }} ر.س</td></tr>
+     @endforeach
     @endforeach
     </tbody>
     <tfoot><tr class="bg-sand/30"><td colspan="3" class="px-4 py-3 font-bold">المجموع (بدون التوصيل)</td><td class="px-4 py-3 text-end text-lg font-bold">{{ $order->total }} ر.س</td></tr></tfoot>

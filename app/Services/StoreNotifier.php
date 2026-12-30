@@ -29,7 +29,13 @@ class StoreNotifier
         }
 
         // the team
-        $items = $order->items->map(fn ($i) => $i->quantity.'× '.$i->name.($i->size ? ' ('.$i->size.')' : '').($i->note ? ' «'.$i->note.'»' : ''))->implode('، ');
+        $label = fn ($i) => $i->name.($i->size ? ' ('.$i->size.')' : '').($i->note ? ' «'.$i->note.'»' : '');
+        $items = $order->itemGroups()->map(function ($group) use ($label) {
+            $main = $group->first();
+            $extras = $group->slice(1)->map($label)->implode(' + ');
+
+            return $main->quantity.'× '.$label($main).($extras ? ' (+ '.$extras.')' : '');
+        })->implode('، ');
         $this->toTeam('orders', new NoticeMail(
             "طلب جديد {$order->code} · {$order->total} ر.س",
             [

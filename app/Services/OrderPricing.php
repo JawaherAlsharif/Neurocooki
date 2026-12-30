@@ -20,13 +20,17 @@ class OrderPricing
             $key = (string) ($row['key'] ?? '');
             $qty = (int) ($row['qty'] ?? 0);
 
-            if ($qty < 1 || $qty > 200) {
+            // add-ons picked for a cake share its group number
+            $group = isset($row['g']) ? (int) $row['g'] : null;
+
+            if ($qty < 1 || $qty > 200 || ($group !== null && ($group < 1 || $group > 200))) {
                 $this->fail();
             }
 
-            $lines[] = str_starts_with($key, 'x')
+            $line = str_starts_with($key, 'x')
                 ? $this->extraLine($key, $qty, $row['note'] ?? null)
                 : $this->productLine($key, $qty);
+            $lines[] = ['group_no' => $group] + $line;
         }
 
         if (! $lines) {

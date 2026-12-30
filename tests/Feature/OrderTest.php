@@ -73,6 +73,28 @@ class OrderTest extends TestCase
         $this->assertSame('Happy Birthday', Order::first()->items->firstWhere('extra_id', $lettering->id)->note);
     }
 
+    public function test_a_cake_and_its_add_ons_are_kept_together(): void
+    {
+        $lettering = Extra::firstWhere('name_en', 'Sugar lettering');
+        $other = Extra::where('id', '!=', $lettering->id)->first();
+        $items = json_encode([
+            ['key' => 'cl~r', 'qty' => 1],
+            ['key' => 'nt', 'qty' => 2, 'g' => 1],
+            ['key' => 'x'.$lettering->id, 'qty' => 2, 'g' => 1, 'note' => 'Happy Birthday'],
+            ['key' => 'x'.$other->id, 'qty' => 2, 'g' => 1],
+        ]);
+
+        $this->actingAs($this->customer)->postJson('/orders', $this->payload(['items' => $items]))->assertCreated();
+
+        $groups = Order::first()->itemGroups();
+        $this->assertCount(2, $groups);
+        $this->assertSame(['nt', null, null], $groups[1]->map(fn ($i) => $i->product?->slug)->all());
+        $this->assertSame('Happy Birthday', $groups[1][1]->note);
+
+        // ordering again brings the group back
+        $this->assertSame([1, 1, 1], collect(Order::first()->reorderItems())->where('g', 1)->pluck('g')->all());
+    }
+
     public function test_receipt_is_required(): void
     {
         $this->actingAs($this->customer)->postJson('/orders', $this->payload(['receipt' => null]))

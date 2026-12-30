@@ -1371,6 +1371,21 @@ body {
   justify-self: end;
   font-weight: 500;
 }
+.subs {
+  list-style: none;
+  margin: 4px 0;
+  padding: 0;
+  font-size: 13.5px;
+  color: var(--brown);
+}
+.subs li {
+  padding: 1px 0;
+}
+.subs small {
+  opacity: 0.8;
+  white-space: nowrap;
+}
+.subs .note,
 .li .note {
   color: var(--plum);
   font-weight: 600;
@@ -3355,6 +3370,17 @@ html[dir='ltr'] .acBack::before {
   gap: 12px;
   padding: 8px 0;
   border-bottom: 1.5px dashed var(--sand);
+}
+.acLine:has(+ .acSub) {
+  border-bottom: 0;
+}
+.acSub {
+  padding: 0 24px 6px 0;
+  font-size: 14px;
+  color: var(--brown);
+}
+[dir='ltr'] .acSub {
+  padding: 0 0 6px 24px;
 }
 .acTotal {
   border: 0;
