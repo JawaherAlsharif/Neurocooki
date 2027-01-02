@@ -31,7 +31,7 @@ class ProductController extends Controller
     {
         Product::create($this->data($request));
 
-        return redirect()->route('admin.products.index')->with('status', 'تمت إضافة المنتج للمنيو');
+        return redirect()->route('admin.products.index')->with('status', __('تمت إضافة المنتج للمنيو'));
     }
 
     public function edit(Product $product): View
@@ -43,7 +43,7 @@ class ProductController extends Controller
     {
         $product->update($this->data($request, $product));
 
-        return redirect()->route('admin.products.index')->with('status', 'تم حفظ المنتج');
+        return redirect()->route('admin.products.index')->with('status', __('تم حفظ المنتج'));
     }
 
     public function destroy(Product $product): RedirectResponse
@@ -52,7 +52,7 @@ class ProductController extends Controller
         $this->deleteImage($product->image);
         $product->delete();
 
-        return redirect()->route('admin.products.index')->with('status', 'تم حذف المنتج');
+        return redirect()->route('admin.products.index')->with('status', __('تم حذف المنتج'));
     }
 
     private function data(Request $request, ?Product $product = null): array
@@ -81,11 +81,11 @@ class ProductController extends Controller
             'sort' => ['required', 'integer', 'min:0'],
             'image_file' => [$product?->image ? 'nullable' : 'required', 'image', 'max:4096'],
         ], [
-            'slug.unique' => 'الرمز مستخدم لمنتج ثاني',
-            'sizes.required' => 'أضيفي حجم واحد على الأقل',
-            'sizes.*.ar.required' => 'اكتبي اسم كل حجم',
-            'sizes.*.price.required' => 'اكتبي سعر كل حجم',
-            'image_file.required' => 'ارفعي صورة للمنتج',
+            'slug.unique' => __('الرمز مستخدم لمنتج ثاني'),
+            'sizes.required' => __('أضيفي حجم واحد على الأقل'),
+            'sizes.*.ar.required' => __('اكتبي اسم كل حجم'),
+            'sizes.*.price.required' => __('اكتبي سعر كل حجم'),
+            'image_file.required' => __('ارفعي صورة للمنتج'),
         ]);
 
         // keep only the price type that was chosen

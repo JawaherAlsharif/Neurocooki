@@ -69,7 +69,7 @@ class Period
     {
         return $this->key === 'custom'
             ? $this->start->format('Y/m/d').' – '.$this->end->format('Y/m/d')
-            : self::OPTIONS[$this->key];
+            : __(self::OPTIONS[$this->key]);
     }
 
     public function query(): array

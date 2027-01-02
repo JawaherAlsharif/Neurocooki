@@ -12,9 +12,6 @@ class EnsureAdmin
     {
         abort_unless($request->user()?->is_admin, 403);
 
-        // the panel is in arabic only
-        app()->setLocale('ar');
-
         return $next($request);
     }
 }

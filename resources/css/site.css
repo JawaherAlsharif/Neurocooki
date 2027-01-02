@@ -2982,6 +2982,15 @@ html[dir='ltr'] .more span {
   display: inline-block;
   transform: scaleX(-1);
 }
+/* keep the arrow pointing right on hover too */
+html[dir='ltr'] button.pkc:hover .more span {
+  transform: scaleX(-1) translateX(-6px);
+}
+/* english names read left to right inside the table cells */
+html[dir='ltr'] .cell .nm {
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
 .qf {
   display: grid;
   gap: 10px;

@@ -24,7 +24,7 @@ class PackageController extends Controller
     {
         Package::create($this->data($request));
 
-        return redirect()->route('admin.packages.index')->with('status', 'تمت إضافة الباقة');
+        return redirect()->route('admin.packages.index')->with('status', __('تمت إضافة الباقة'));
     }
 
     public function edit(Package $package): View
@@ -36,14 +36,14 @@ class PackageController extends Controller
     {
         $package->update($this->data($request, $package));
 
-        return redirect()->route('admin.packages.index')->with('status', 'تم حفظ الباقة');
+        return redirect()->route('admin.packages.index')->with('status', __('تم حفظ الباقة'));
     }
 
     public function destroy(Package $package): RedirectResponse
     {
         $package->delete();
 
-        return back()->with('status', 'تم حذف الباقة');
+        return back()->with('status', __('تم حذف الباقة'));
     }
 
     private function data(Request $request, ?Package $package = null): array
@@ -63,7 +63,7 @@ class PackageController extends Controller
             'requirements_ar' => ['nullable', 'string'], 'requirements_en' => ['nullable', 'string'],
             'color' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
             'sort' => ['nullable', 'integer', 'min:0'],
-        ], ['max_qty.gte' => 'الحد الأعلى لازم يكون أكبر من أو يساوي الحد الأدنى']);
+        ], ['max_qty.gte' => __('الحد الأعلى لازم يكون أكبر من أو يساوي الحد الأدنى')]);
 
         // two active packages can't cover the same quantities
         $overlap = Package::where('is_active', true)
@@ -71,7 +71,7 @@ class PackageController extends Controller
             ->where('min_qty', '<=', $data['max_qty'])->where('max_qty', '>=', $data['min_qty'])
             ->first();
         if ($overlap && $request->boolean('is_active')) {
-            back()->withInput()->withErrors(['min_qty' => "المدى يتداخل مع {$overlap->name_ar} ({$overlap->min_qty}–{$overlap->max_qty})"])->throwResponse();
+            back()->withInput()->withErrors(['min_qty' => __('المدى يتداخل مع :name (:min–:max)', ['name' => $overlap->t('name'), 'min' => $overlap->min_qty, 'max' => $overlap->max_qty])])->throwResponse();
         }
 
         $data['sort'] ??= 0;

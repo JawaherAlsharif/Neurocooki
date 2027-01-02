@@ -1,7 +1,7 @@
-@extends('admin.layout', ['title' => 'لوح التجارب'])
+@extends('admin.layout', ['title' => __('لوح التجارب')])
 
 @section('actions')
- <a href="{{ route('admin.reviews.create') }}" class="btn-accent">@include('admin._icon', ['name' => 'plus', 'class' => 'size-4']) إضافة للوح</a>
+ <a href="{{ route('admin.reviews.create') }}" class="btn-accent">@include('admin._icon', ['name' => 'plus', 'class' => 'size-4']) {{ __('إضافة للوح') }}</a>
 @endsection
 
 @section('content')
@@ -12,8 +12,8 @@
    <p class="text-sm">{{ $review->body_ar }}</p>
    @if ($review->source_ar)<p class="mt-1 text-xs text-brown">— {{ $review->source_ar }}</p>@endif
    <div class="mt-3 flex gap-3 text-sm">
-    <a href="{{ route('admin.reviews.edit', $review) }}" class="font-semibold underline">تعديل</a>
-    <form method="POST" action="{{ route('admin.reviews.destroy', $review) }}" data-confirm="تحذفين هذي التجربة من اللوح؟">@csrf @method('DELETE')<button class="text-red-700 underline">حذف</button></form>
+    <a href="{{ route('admin.reviews.edit', $review) }}" class="font-semibold underline">{{ __('تعديل') }}</a>
+    <form method="POST" action="{{ route('admin.reviews.destroy', $review) }}" data-confirm="{{ __('تحذفين هذي التجربة من اللوح؟') }}">@csrf @method('DELETE')<button class="text-red-700 underline">{{ __('حذف') }}</button></form>
    </div>
   </div>
  @endforeach

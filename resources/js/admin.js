@@ -42,7 +42,7 @@ const rtl = document.documentElement.dir === 'rtl';
 document.querySelectorAll('canvas[data-chart]').forEach((canvas) => {
   const { type, labels, datasets, money } = JSON.parse(canvas.dataset.chart);
   const num = (v) => Number(v).toLocaleString('en');
-  const sar = (v) => `${num(v)} ر.س`;
+  const sar = (v) => `${num(v)} ${document.documentElement.lang === 'ar' ? 'ر.س' : 'SAR'}`;
   const fmt = (v) => (money ? sar(v) : num(v));
 
   new Chart(canvas, {

@@ -1,7 +1,7 @@
-@extends('admin.layout', ['title' => 'طلبات الرعاية'])
+@extends('admin.layout', ['title' => __('طلبات الرعاية')])
 
 @section('actions')
- <a href="{{ route('admin.packages.index') }}" class="btn-ghost">@include('admin._icon', ['name' => 'packages', 'class' => 'size-4']) الباقات</a>
+ <a href="{{ route('admin.packages.index') }}" class="btn-ghost">@include('admin._icon', ['name' => 'packages', 'class' => 'size-4']) {{ __('الباقات') }}</a>
 @endsection
 
 @section('content')
@@ -15,21 +15,21 @@
    </div>
    <div class="text-sm">
     <div>{{ $req->event_date->format('Y/m/d') }}</div>
-    <div>{{ $req->days }} × {{ $req->per_day }} = <b>{{ $req->total() }}</b> حبة</div>
-    <div class="font-semibold">{{ $req->package }}</div>
+    <div>{{ $req->days }} × {{ $req->per_day }} = <b>{{ $req->total() }}</b> {{ __('حبة') }}</div>
+    <div class="font-semibold">{{ __($req->package) }}</div>
    </div>
    <form method="POST" action="{{ route('admin.sponsorships.update', $req) }}" class="flex items-start gap-2">
     @csrf @method('PATCH')
     <select name="status" class="input w-auto py-1.5">
-     @foreach (['new' => 'جديد', 'contacted' => 'تم التواصل', 'confirmed' => 'مؤكد', 'declined' => 'مرفوض'] as $value => $text)
+     @foreach (['new' => __('جديد'), 'contacted' => __('تم التواصل'), 'confirmed' => __('مؤكد'), 'declined' => __('مرفوض')] as $value => $text)
       <option value="{{ $value }}" @selected($req->status === $value)>{{ $text }}</option>
      @endforeach
     </select>
-    <button class="btn-ghost py-1">حفظ</button>
+    <button class="btn-ghost py-1">{{ __('حفظ') }}</button>
    </form>
   </div>
  @empty
-  <p class="rounded-2xl border-2 border-dashed border-brown/30 p-8 text-center text-brown">ما في طلبات رعاية لسا.</p>
+  <p class="rounded-2xl border-2 border-dashed border-brown/30 p-8 text-center text-brown">{{ __('ما في طلبات رعاية لسا.') }}</p>
  @endforelse
 </div>
 <div class="mt-4">{{ $requests->links('admin._pager') }}</div>

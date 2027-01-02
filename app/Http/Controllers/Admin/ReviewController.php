@@ -25,7 +25,7 @@ class ReviewController extends Controller
     {
         Review::create($this->data($request));
 
-        return redirect()->route('admin.reviews.index')->with('status', 'تمت الإضافة');
+        return redirect()->route('admin.reviews.index')->with('status', __('تمت الإضافة'));
     }
 
     public function edit(Review $review): View
@@ -37,14 +37,14 @@ class ReviewController extends Controller
     {
         $review->update($this->data($request, $review));
 
-        return redirect()->route('admin.reviews.index')->with('status', 'تم الحفظ');
+        return redirect()->route('admin.reviews.index')->with('status', __('تم الحفظ'));
     }
 
     public function destroy(Review $review): RedirectResponse
     {
         $review->delete();
 
-        return back()->with('status', 'تم الحذف');
+        return back()->with('status', __('تم الحذف'));
     }
 
     private function data(Request $request, ?Review $review = null): array

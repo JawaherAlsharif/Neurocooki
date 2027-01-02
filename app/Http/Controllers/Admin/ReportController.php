@@ -47,20 +47,20 @@ class ReportController extends Controller
             fwrite($out, "\xEF\xBB\xBF");
 
             if ($type === 'orders') {
-                fputcsv($out, ['رقم الطلب', 'تاريخ الطلب', 'تاريخ التوصيل', 'العميل', 'الجوال', 'الحي', 'الأصناف', 'المجموع', 'الحالة']);
+                fputcsv($out, [__('رقم الطلب'), __('تاريخ الطلب'), __('تاريخ التوصيل'), __('العميل'), __('الجوال'), __('الحي'), __('الأصناف'), __('المجموع'), __('الحالة')]);
                 Order::with('items')->whereBetween('created_at', [$period->start, $period->end])->orderBy('created_at')
                     ->chunk(200, function ($orders) use ($out) {
                         foreach ($orders as $o) {
                             fputcsv($out, [
                                 $o->code, $o->created_at->format('Y-m-d H:i'), $o->delivery_date->toDateString(),
                                 $o->name, $o->phone, $o->district,
-                                $o->items->map(fn ($i) => $i->quantity.'× '.$i->name.($i->size ? ' ('.$i->size.')' : ''))->implode('، '),
+                                $o->items->map(fn ($i) => $i->quantity.'× '.$i->name.($i->size ? ' ('.$i->size.')' : ''))->implode(__('، ')),
                                 $o->total, Order::statusLabel($o->status),
                             ]);
                         }
                     });
             } else {
-                fputcsv($out, ['المنتج', 'الكمية', 'المبيعات (ر.س)']);
+                fputcsv($out, [__('المنتج'), __('الكمية'), __('المبيعات (ر.س)')]);
                 foreach ((new StoreStats($period))->topProducts(500) as $row) {
                     fputcsv($out, [$row->name, $row->qty, $row->revenue]);
                 }

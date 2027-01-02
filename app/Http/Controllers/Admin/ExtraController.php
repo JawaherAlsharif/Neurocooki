@@ -13,21 +13,21 @@ class ExtraController extends Controller
     {
         Extra::create($this->data($request));
 
-        return back()->with('status', 'تمت إضافة الإضافة');
+        return back()->with('status', __('تمت إضافة الإضافة'));
     }
 
     public function update(Request $request, Extra $extra): RedirectResponse
     {
         $extra->update($this->data($request));
 
-        return back()->with('status', 'تم حفظ الإضافة');
+        return back()->with('status', __('تم حفظ الإضافة'));
     }
 
     public function destroy(Extra $extra): RedirectResponse
     {
         $extra->delete();
 
-        return back()->with('status', 'تم حذف الإضافة');
+        return back()->with('status', __('تم حذف الإضافة'));
     }
 
     private function data(Request $request): array

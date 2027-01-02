@@ -149,3 +149,9 @@
         text-align: center;
     }
 }
+
+/* arrows point the other way in English */
+[dir='ltr'] .flip {
+    display: inline-block;
+    transform: scaleX(-1);
+}

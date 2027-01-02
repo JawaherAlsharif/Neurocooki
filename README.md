@@ -6,7 +6,7 @@
 
 Designed and built by [Jawaher Alsharif](https://www.linkedin.com/in/jawaher-alsharif-5b34b8358) · [LinkedIn](https://www.linkedin.com/in/jawaher-alsharif-5b34b8358)
 
-Laravel 13 · PHP 8.4 · PostgreSQL · Vercel · Neon · Vite · Tailwind · Vanilla JS · 83 tests
+Laravel 13 · PHP 8.4 · PostgreSQL · Vercel · Neon · Vite · Tailwind · Vanilla JS · 85 tests
 
 > 🌐 **لقراءة وصف المشروع وتعليمات التشغيل بالعربية [اضغط هنا](README.ar.md)**
 

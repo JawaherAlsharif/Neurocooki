@@ -56,7 +56,7 @@ class OrderController extends Controller
 
         // on hold needs a reason, so it only comes from the "receipt problem" form
         if ($data['status'] === 'on_hold' && ! $order->isOnHold()) {
-            return back()->withErrors(['status' => 'استخدمي زر «الإيصال فيه مشكلة» واختاري السبب']);
+            return back()->withErrors(['status' => __('استخدمي زر «الإيصال فيه مشكلة» واختاري السبب')]);
         }
 
         $order->update($data);
@@ -66,7 +66,7 @@ class OrderController extends Controller
             $notify->orderStatusChanged($order);
         }
 
-        return back()->with('status', 'تم تحديث حالة الطلب');
+        return back()->with('status', __('تم تحديث حالة الطلب'));
     }
 
     // the receipt has a problem: pause the order and tell the customer why
@@ -78,14 +78,14 @@ class OrderController extends Controller
             'hold_reason' => ['required', Rule::in(Order::HOLD_REASONS)],
             'hold_note' => [Rule::requiredIf($request->input('hold_reason') === 'other'), 'nullable', 'string', 'max:300'],
         ], [
-            'hold_reason.required' => 'اختاري سبب المشكلة',
-            'hold_note.required' => 'اكتبي السبب',
+            'hold_reason.required' => __('اختاري سبب المشكلة'),
+            'hold_note.required' => __('اكتبي السبب'),
         ]);
 
         $order->update($data + ['status' => 'on_hold', 'held_at' => now()]);
         $notify->orderOnHold($order);
 
-        return back()->with('status', 'تم إيقاف الطلب وإرسال السبب للعميل');
+        return back()->with('status', __('تم إيقاف الطلب وإرسال السبب للعميل'));
     }
 
     public function print(Order $order): View

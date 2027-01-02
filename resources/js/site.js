@@ -300,7 +300,8 @@ import { shrinkImage } from './shrink.js';
     const d = Math.max(1, +$('#days').value || 1),
       n = Math.max(0, +$('#perDay').value || 0),
       t = d * n;
-    const head = `${ar(d)} × ${ar(n)} = <b>${ar(t)} ${__('كوكيز')}</b> ← `;
+    // the arrow points to the result: left in arabic, right in english
+    const head = `${ar(d)} × ${ar(n)} = <b>${ar(t)} ${__('كوكيز')}</b> ${document.documentElement.dir === 'ltr' ? '→' : '←'} `;
     const hit = PKS.find((p) => t >= p.min && t <= p.max);
     let r;
     if (!PKS.length || t < PKS[0].min) r = __('أقل من الحد الأدنى، يُحتسب كطلب عادي بأسعار المتجر.');
@@ -532,7 +533,7 @@ import { shrinkImage } from './shrink.js';
     return `<h3>${__('ملخص الطلب')}</h3>${ks
       .map((k) => {
         const x = byId(k);
-        return `<div class="sumL">${x.img || x.d ? ck(x) : '<span style="width:42px;text-align:center">✦</span>'}<div><b>${x.n}</b>${subs(x, k)}<span class="small">${ar(cart[k])} × ${ar(x.p)} ${__('ر.س')}</span></div><b>${ar(cart[k] * x.p)}</b></div>`;
+        return `<div class="sumL">${x.img || x.d ? ck(x) : '<span style="width:42px;text-align:center">✦</span>'}<div><b>${x.n}</b>${subs(x, k)}<div class="small">${ar(cart[k])} × ${ar(x.p)} ${__('ر.س')}</div></div><b>${ar(cart[k] * x.p)}</b></div>`;
       })
       .join(
         '',

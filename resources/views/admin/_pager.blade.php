@@ -1,11 +1,11 @@
 @if ($paginator->hasPages())
-<nav class="flex flex-wrap items-center justify-between gap-3 text-sm" aria-label="الصفحات">
- <p class="text-brown">عرض {{ $paginator->firstItem() }}–{{ $paginator->lastItem() }} من {{ $paginator->total() }}</p>
+<nav class="flex flex-wrap items-center justify-between gap-3 text-sm" aria-label="{{ __('الصفحات') }}">
+ <p class="text-brown">{{ __('عرض') }} {{ $paginator->firstItem() }}–{{ $paginator->lastItem() }} {{ __('من') }} {{ $paginator->total() }}</p>
  <div class="flex items-center gap-1">
   @if ($paginator->onFirstPage())
-   <span class="btn-ghost cursor-default opacity-40">→ السابق</span>
+   <span class="btn-ghost cursor-default opacity-40"><span class="flip">→</span> {{ __('السابق') }}</span>
   @else
-   <a href="{{ $paginator->previousPageUrl() }}" class="btn-ghost" rel="prev">→ السابق</a>
+   <a href="{{ $paginator->previousPageUrl() }}" class="btn-ghost" rel="prev"><span class="flip">→</span> {{ __('السابق') }}</a>
   @endif
   @foreach ($elements as $element)
    @if (is_string($element))
@@ -23,9 +23,9 @@
   {{-- phones: just "page 2 of 9" instead of every number --}}
   <span class="px-2 font-semibold sm:hidden">{{ $paginator->currentPage() }} / {{ $paginator->lastPage() }}</span>
   @if ($paginator->hasMorePages())
-   <a href="{{ $paginator->nextPageUrl() }}" class="btn-ghost" rel="next">التالي ←</a>
+   <a href="{{ $paginator->nextPageUrl() }}" class="btn-ghost" rel="next">{{ __('التالي') }} <span class="flip">←</span></a>
   @else
-   <span class="btn-ghost cursor-default opacity-40">التالي ←</span>
+   <span class="btn-ghost cursor-default opacity-40">{{ __('التالي') }} <span class="flip">←</span></span>
   @endif
  </div>
 </nav>

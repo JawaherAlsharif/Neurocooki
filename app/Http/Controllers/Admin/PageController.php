@@ -30,6 +30,6 @@ class PageController extends Controller
             'notes_ar' => ['nullable', 'string', 'max:3000'], 'notes_en' => ['nullable', 'string', 'max:3000'],
         ]));
 
-        return redirect()->route('admin.pages.index')->with('status', 'تم حفظ الصفحة');
+        return redirect()->route('admin.pages.index')->with('status', __('تم حفظ الصفحة'));
     }
 }

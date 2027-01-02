@@ -41,15 +41,15 @@ class SettingController extends Controller
             'bank_holder' => ['nullable', 'string', 'max:80'],
             'bank_iban' => ['nullable', 'regex:/^SA\d{22}$/'],
         ], [
-            'whatsapp.regex' => 'رقم الواتساب لازم يبدأ بـ 05 ويكون ١٠ أرقام',
-            'bank_iban.regex' => 'الآيبان السعودي يبدأ بـ SA وبعده ٢٢ رقم بدون مسافات',
-            '*.regex' => 'اكتبي اسم الحساب فقط بدون @ أو رابط',
+            'whatsapp.regex' => __('رقم الواتساب لازم يبدأ بـ 05 ويكون ١٠ أرقام'),
+            'bank_iban.regex' => __('الآيبان السعودي يبدأ بـ SA وبعده ٢٢ رقم بدون مسافات'),
+            '*.regex' => __('اكتبي اسم الحساب فقط بدون @ أو رابط'),
         ]);
 
         $data['accepting_orders'] = $request->boolean('accepting_orders') ? '1' : '0';
 
         Setting::put(array_map(fn ($v) => $v === null ? '' : (string) $v, $data));
 
-        return back()->with('status', 'تم حفظ إعدادات المتجر');
+        return back()->with('status', __('تم حفظ إعدادات المتجر'));
     }
 }

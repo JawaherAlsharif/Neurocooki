@@ -6,7 +6,7 @@
 
 تصميم وبرمجة [جواهر الشريف](https://www.linkedin.com/in/jawaher-alsharif-5b34b8358) · [LinkedIn](https://www.linkedin.com/in/jawaher-alsharif-5b34b8358)
 
-Laravel 13 · PHP 8.4 · PostgreSQL · Vercel · Neon · Vite · Tailwind · Vanilla JS · ٨٣ اختبارًا
+Laravel 13 · PHP 8.4 · PostgreSQL · Vercel · Neon · Vite · Tailwind · Vanilla JS · ٨٥ اختبارًا
 
 > 🌐 **To read the project description and setup in English, [click here](README.md)**
 

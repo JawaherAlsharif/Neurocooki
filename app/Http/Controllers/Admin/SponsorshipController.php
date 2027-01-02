@@ -20,6 +20,6 @@ class SponsorshipController extends Controller
     {
         $sponsorship->update($request->validate(['status' => ['required', Rule::in(SponsorshipRequest::STATUSES)]]));
 
-        return back()->with('status', 'تم تحديث الحالة');
+        return back()->with('status', __('تم تحديث الحالة'));
     }
 }

@@ -66,7 +66,7 @@ class StoreStats
             $labels[] = match ($bucket) {
                 'hour' => $cursor->format('H:00'),
                 'day' => $cursor->format('m/d'),
-                'month' => $cursor->locale('ar')->translatedFormat('M'),
+                'month' => $cursor->locale(app()->getLocale())->translatedFormat('M'),
             };
             $revenue[] = (int) ($grouped[$key] ?? collect())->sum('total');
             $orders[] = ($grouped[$key] ?? collect())->count();

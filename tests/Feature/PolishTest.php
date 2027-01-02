@@ -19,6 +19,16 @@ class PolishTest extends TestCase
             ->assertSee('رجوع للمتجر');
     }
 
+    public function test_social_accounts_show_their_names(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $this->get('/')->assertOk()
+            ->assertSee('<small dir="ltr">@neurocooki</small>', false)
+            ->assertSee('https://www.tiktok.com/@neurocooki', false)
+            ->assertDontSee("setting('", false);
+    }
+
     public function test_the_home_page_has_a_link_preview(): void
     {
         $this->seed(DatabaseSeeder::class);

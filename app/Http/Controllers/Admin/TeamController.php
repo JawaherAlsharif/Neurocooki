@@ -28,11 +28,11 @@ class TeamController extends Controller
             'email' => ['required', 'email', 'max:120'],
             'permissions' => ['required', 'array', 'min:1'],
             'permissions.*' => [Rule::in(array_keys(User::SECTIONS))],
-        ], ['permissions.required' => 'اختاري قسم واحد على الأقل']);
+        ], ['permissions.required' => __('اختاري قسم واحد على الأقل')]);
 
         $user = User::firstWhere('email', $data['email']);
         if ($user?->is_admin) {
-            return back()->withInput()->withErrors(['email' => 'هذا الإيميل موجود في الفريق']);
+            return back()->withInput()->withErrors(['email' => __('هذا الإيميل موجود في الفريق')]);
         }
 
         // an existing customer account can be promoted, otherwise create one
@@ -52,7 +52,7 @@ class TeamController extends Controller
             session()->flash('demo_link', $url);
         }
 
-        return back()->with('status', "أرسلنا دعوة لـ {$user->email}");
+        return back()->with('status', __('أرسلنا دعوة لـ :email', ['email' => $user->email]));
     }
 
     public function update(Request $request, User $member): RedirectResponse
@@ -62,11 +62,11 @@ class TeamController extends Controller
         $data = $request->validate([
             'permissions' => ['required', 'array', 'min:1'],
             'permissions.*' => [Rule::in(array_keys(User::SECTIONS))],
-        ], ['permissions.required' => 'اختاري قسم واحد على الأقل']);
+        ], ['permissions.required' => __('اختاري قسم واحد على الأقل')]);
 
         $member->forceFill(['permissions' => $data['permissions']])->save();
 
-        return back()->with('status', "تم تحديث صلاحيات {$member->name}");
+        return back()->with('status', __('تم تحديث صلاحيات :name', ['name' => $member->name]));
     }
 
     public function destroy(User $member): RedirectResponse
@@ -76,6 +76,6 @@ class TeamController extends Controller
         // keep the account (and their orders), just remove panel access
         $member->forceFill(['is_admin' => false, 'role' => null, 'permissions' => null])->save();
 
-        return back()->with('status', "تم إلغاء وصول {$member->name} للوحة التحكم");
+        return back()->with('status', __('تم إلغاء وصول :name للوحة التحكم', ['name' => $member->name]));
     }
 }

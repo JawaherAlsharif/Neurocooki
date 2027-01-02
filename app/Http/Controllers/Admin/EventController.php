@@ -26,7 +26,7 @@ class EventController extends Controller
     {
         Event::create($this->data($request));
 
-        return redirect()->route('admin.events.index')->with('status', 'تمت إضافة الفعالية');
+        return redirect()->route('admin.events.index')->with('status', __('تمت إضافة الفعالية'));
     }
 
     public function edit(Event $event): View
@@ -38,14 +38,14 @@ class EventController extends Controller
     {
         $event->update($this->data($request, $event));
 
-        return redirect()->route('admin.events.index')->with('status', 'تم حفظ الفعالية');
+        return redirect()->route('admin.events.index')->with('status', __('تم حفظ الفعالية'));
     }
 
     public function destroy(Event $event): RedirectResponse
     {
         $event->delete();
 
-        return back()->with('status', 'تم حذف الفعالية');
+        return back()->with('status', __('تم حذف الفعالية'));
     }
 
     private function data(Request $request, ?Event $event = null): array
@@ -73,13 +73,13 @@ class EventController extends Controller
         ]);
 
         if ($data['row'] <= 3 && $data['col'] >= 3 && $data['col'] <= 6) {
-            throw ValidationException::withMessages(['col' => 'هذا المكان محجوز لبطاقة التفاصيل، اختاري عمود ١، ٢، ٧ أو ٨']);
+            throw ValidationException::withMessages(['col' => __('هذا المكان محجوز لبطاقة التفاصيل، اختاري عمود ١، ٢، ٧ أو ٨')]);
         }
 
         $taken = Event::where('col', $data['col'])->where('row', $data['row'])
             ->when($event, fn ($q) => $q->whereKeyNot($event->id))->exists();
         if ($taken) {
-            throw ValidationException::withMessages(['col' => 'في فعالية ثانية بنفس المكان']);
+            throw ValidationException::withMessages(['col' => __('في فعالية ثانية بنفس المكان')]);
         }
 
         if ($request->hasFile('image_file')) {

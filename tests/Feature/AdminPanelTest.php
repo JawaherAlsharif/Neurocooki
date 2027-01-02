@@ -65,6 +65,17 @@ class AdminPanelTest extends TestCase
         }
     }
 
+    public function test_the_panel_switches_to_english(): void
+    {
+        $order = $this->order();
+        $this->actingAs($this->owner)->withSession(['locale' => 'en']);
+
+        $this->get('/admin/dashboard')->assertOk()
+            ->assertSee('dir="ltr"', false)->assertSee('Dashboard')->assertSee('Sales and orders')->assertDontSee('لوحة المعلومات');
+        $this->get('/admin/orders/'.$order->code)->assertOk()->assertSee('Change status manually');
+        $this->get('/admin/settings')->assertOk()->assertSee('Save settings');
+    }
+
     public function test_dashboard_numbers_skip_cancelled_orders(): void
     {
         $this->order('delivered', 100);

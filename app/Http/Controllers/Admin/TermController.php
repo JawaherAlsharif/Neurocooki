@@ -19,21 +19,21 @@ class TermController extends Controller
     {
         Term::create($this->data($request) + ['sort' => Term::max('sort') + 1]);
 
-        return back()->with('status', 'تمت إضافة البند');
+        return back()->with('status', __('تمت إضافة البند'));
     }
 
     public function update(Request $request, Term $term): RedirectResponse
     {
         $term->update($this->data($request));
 
-        return back()->with('status', 'تم حفظ البند');
+        return back()->with('status', __('تم حفظ البند'));
     }
 
     public function destroy(Term $term): RedirectResponse
     {
         $term->delete();
 
-        return back()->with('status', 'تم حذف البند');
+        return back()->with('status', __('تم حذف البند'));
     }
 
     // move a term up or down the list
