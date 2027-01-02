@@ -21,6 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#5A2E22">
 @vite(['resources/css/site.css', 'resources/js/site.js'])
+@include('partials.analytics')
 </head>
 <body>
 @if (\App\Support\Demo::enabled())

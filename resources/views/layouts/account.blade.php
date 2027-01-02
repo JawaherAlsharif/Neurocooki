@@ -8,6 +8,7 @@
 <title>{{ $title ?? __('حسابي') }} · {{ __('نيروكوكي') }}</title>
 <link rel="icon" href="{{ asset('images/brand/icon.png') }}">
 @vite(['resources/css/site.css', 'resources/js/account.js'])
+@include('partials.analytics')
 </head>
 <body class="acPage">
 @if (\App\Support\Demo::enabled())
